@@ -22,6 +22,9 @@ workspace "Система управління залежностями та з�
         // Розроблювана система
         modsys = softwareSystem "Система управління залежностями та забезпечення сумісності ігрових модифікацій" "Публікація й модерація модифікацій, перевірка сумісності профілів і обчислення Load Order, верифікація ліцензії гри, центр сповіщень" {
 
+            // збільшений блок, щоб довга назва системи повністю вміщалася
+            tags "Main"
+
             // Архітектурні рішення (записи ADR у форматі adr-tools)
             !adrs docs/adrs
 
@@ -226,21 +229,40 @@ workspace "Система управління залежностями та з�
         }
 
         styles {
-            element "Element" {
-                color #ffffff
-            }
+            // білий текст - лише для блоків із темною заливкою
             element "Person" {
                 shape Person
                 background #08427b
+                color #ffffff
             }
             element "Software System" {
                 background #1168bd
+                color #ffffff
             }
             element "External" {
                 background #8b8b8b
             }
+            element "Main" {
+                width 700
+                height 420
+            }
             element "Container" {
                 background #438dd5
+                color #ffffff
+            }
+            // межі системи й контейнера, групи шарів і вузли розгортання -
+            // темний підпис, щоб його було видно на білому тлі звіту
+            element "Boundary" {
+                color #444444
+                stroke #444444
+            }
+            element "Group" {
+                color #444444
+                stroke #444444
+            }
+            element "Deployment Node" {
+                color #444444
+                stroke #444444
             }
             element "Browser" {
                 shape WebBrowser

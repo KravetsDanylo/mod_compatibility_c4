@@ -5,7 +5,9 @@
   "description" : "Модель C4 системи (ЛР № 8, Кравець Данило, ОІ-33)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-12T10:34:28Z",
+  "lastModifiedAgent" : "structurizr/diagrams/d816343a-43e1-4566-a362-9325cb8b14ea",
+  "lastModifiedDate" : "2026-12-12T10:49:44Z",
+  "lastModifiedUser" : "2112898257",
   "model" : {
     "deploymentNodes" : [ {
       "containerInstances" : [ {
@@ -45,7 +47,7 @@
       "instances" : "1",
       "name" : "Пристрій користувача",
       "properties" : {
-        "structurizr.dsl.identifier" : "9470a1e4-61b5-48bd-b78e-ade4193462e2"
+        "structurizr.dsl.identifier" : "1cd62c6c-8d7b-4659-bdf8-74211dda9d5c"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "ПК, веб-браузер"
@@ -131,7 +133,7 @@
         "instances" : "1",
         "name" : "Сервер застосунків",
         "properties" : {
-          "structurizr.dsl.identifier" : "e576a663-ed01-4e9f-9bcb-bd9d01f8a664"
+          "structurizr.dsl.identifier" : "86220e7e-0544-4e75-9dc8-45b88e8c3969"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS, Docker Engine, Docker Compose"
@@ -152,7 +154,7 @@
           "instances" : "1",
           "name" : "СКБД",
           "properties" : {
-            "structurizr.dsl.identifier" : "651c00de-d2d7-4099-b081-61ad29115892"
+            "structurizr.dsl.identifier" : "5fd91311-d21c-462c-8117-a80ec3b8ff8d"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "MySQL 8 Community Server, щоденне резервне копіювання"
@@ -162,7 +164,7 @@
         "instances" : "1",
         "name" : "Сервер бази даних",
         "properties" : {
-          "structurizr.dsl.identifier" : "70d3ebe9-10b4-4d5d-9824-62eb69b1b1ee"
+          "structurizr.dsl.identifier" : "630ac50a-aaf4-49ea-9580-8075d770745b"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS"
@@ -172,7 +174,7 @@
       "instances" : "1",
       "name" : "Хмарний провайдер",
       "properties" : {
-        "structurizr.dsl.identifier" : "54cc448c-be91-45b6-b02b-019e3bc98df6"
+        "structurizr.dsl.identifier" : "44248c75-c76b-4078-a73d-49b05b6fbea4"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "IaaS, регіон EU, приватна мережа; брандмауер відкриває ззовні лише порт 443"
@@ -182,7 +184,7 @@
       "instances" : "1",
       "name" : "Valve",
       "properties" : {
-        "structurizr.dsl.identifier" : "f96eed44-ff58-456a-97c9-67e1b0d86eaa"
+        "structurizr.dsl.identifier" : "eecb0365-fdb0-47a7-a605-35a03ca7b296"
       },
       "softwareSystemInstances" : [ {
         "environment" : "Production",
@@ -202,7 +204,7 @@
       "instances" : "1",
       "name" : "Постачальник об'єктного сховища",
       "properties" : {
-        "structurizr.dsl.identifier" : "4927ecfc-f79e-42ed-94c6-4976d7fe0252"
+        "structurizr.dsl.identifier" : "dd256531-4288-47f7-b3ad-a019b26a95fe"
       },
       "softwareSystemInstances" : [ {
         "environment" : "Production",
@@ -880,14 +882,14 @@
         "sourceId" : "8",
         "tags" : "Relationship"
       } ],
-      "tags" : "Element,Software System"
+      "tags" : "Element,Software System,Main"
     } ]
   },
   "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
   "properties" : {
-    "structurizr.inspection.error" : "8",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "7",
+    "structurizr.inspection.error" : "8",
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
@@ -990,7 +992,11 @@
       }, {
         "id" : "50"
       }, {
-        "id" : "51"
+        "id" : "51",
+        "vertices" : [ {
+          "x" : 1275,
+          "y" : 1293
+        } ]
       }, {
         "id" : "52"
       }, {
@@ -1074,9 +1080,14 @@
       "title" : "Діаграма компонентів (Component) - контейнер API-застосунок"
     } ],
     "configuration" : {
-      "lastSavedView" : "Deployment",
+      "lastSavedView" : "Components",
+      "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
+          "color" : "#444444",
+          "stroke" : "#444444",
+          "tag" : "Boundary"
+        }, {
           "shape" : "WebBrowser",
           "tag" : "Browser"
         }, {
@@ -1085,22 +1096,33 @@
           "tag" : "Component"
         }, {
           "background" : "#438dd5",
+          "color" : "#ffffff",
           "tag" : "Container"
         }, {
           "shape" : "Cylinder",
           "tag" : "Database"
         }, {
-          "color" : "#ffffff",
-          "tag" : "Element"
+          "color" : "#444444",
+          "stroke" : "#444444",
+          "tag" : "Deployment Node"
         }, {
           "background" : "#8b8b8b",
           "tag" : "External"
+        }, {
+          "color" : "#444444",
+          "stroke" : "#444444",
+          "tag" : "Group"
         }, {
           "background" : "#e5e5e5",
           "color" : "#000000",
           "tag" : "Infrastructure Node"
         }, {
+          "height" : 420,
+          "tag" : "Main",
+          "width" : 700
+        }, {
           "background" : "#08427b",
+          "color" : "#ffffff",
           "shape" : "Person",
           "tag" : "Person"
         }, {
@@ -1108,6 +1130,7 @@
           "width" : 2700
         }, {
           "background" : "#1168bd",
+          "color" : "#ffffff",
           "tag" : "Software System"
         } ],
         "relationships" : [ {
