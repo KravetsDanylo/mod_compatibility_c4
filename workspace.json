@@ -5,8 +5,8 @@
   "description" : "Модель C4 системи (ЛР № 8, Кравець Данило, ОІ-33)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedAgent" : "structurizr/diagrams/116f3453-e3be-4b58-bf47-93341bcc82a0",
-  "lastModifiedDate" : "2026-12-12T09:40:15Z",
+  "lastModifiedAgent" : "structurizr/diagrams/ef57feed-50a0-4470-b0b2-a0ce61c31888",
+  "lastModifiedDate" : "2026-12-12T10:19:12Z",
   "lastModifiedUser" : "312552874",
   "model" : {
     "people" : [ {
@@ -19,7 +19,7 @@
       "relationships" : [ {
         "description" : "Прив'язує Steam, формує профілі модифікацій, подає скарги й звіти про конфлікти, переглядає сповіщення",
         "destinationId" : "8",
-        "id" : "13",
+        "id" : "28",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -28,7 +28,7 @@
       }, {
         "description" : "Формує профілі модифікацій, переглядає Load Order і сповіщення",
         "destinationId" : "9",
-        "id" : "20",
+        "id" : "35",
         "sourceId" : "1",
         "tags" : "Relationship",
         "technology" : "HTTPS"
@@ -44,7 +44,7 @@
       "relationships" : [ {
         "description" : "Публікує модифікації та нові версії, подає апеляції, переглядає результат модерації",
         "destinationId" : "8",
-        "id" : "14",
+        "id" : "29",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -53,7 +53,7 @@
       }, {
         "description" : "Публікує модифікації та нові версії",
         "destinationId" : "9",
-        "id" : "21",
+        "id" : "36",
         "sourceId" : "2",
         "tags" : "Relationship",
         "technology" : "HTTPS"
@@ -69,7 +69,7 @@
       "relationships" : [ {
         "description" : "Модерує публікації, розглядає скарги й звіти про конфлікти, присвоює статуси якості",
         "destinationId" : "8",
-        "id" : "15",
+        "id" : "30",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -78,7 +78,7 @@
       }, {
         "description" : "Модерує публікації, розглядає звернення",
         "destinationId" : "9",
-        "id" : "22",
+        "id" : "37",
         "sourceId" : "3",
         "tags" : "Relationship",
         "technology" : "HTTPS"
@@ -94,7 +94,7 @@
       "relationships" : [ {
         "description" : "Додає ігри до каталогу, розглядає апеляції, переглядає звіти та статистику",
         "destinationId" : "8",
-        "id" : "16",
+        "id" : "31",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -103,7 +103,7 @@
       }, {
         "description" : "Веде каталог ігор, розглядає апеляції",
         "destinationId" : "9",
-        "id" : "23",
+        "id" : "38",
         "sourceId" : "4",
         "tags" : "Relationship",
         "technology" : "HTTPS"
@@ -119,7 +119,7 @@
       "relationships" : [ {
         "description" : "Позначає модифікації як офіційно несумісні з версією гри",
         "destinationId" : "8",
-        "id" : "17",
+        "id" : "32",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -128,7 +128,7 @@
       }, {
         "description" : "Позначає модифікації як офіційно несумісні",
         "destinationId" : "9",
-        "id" : "24",
+        "id" : "39",
         "sourceId" : "5",
         "tags" : "Relationship",
         "technology" : "HTTPS"
@@ -165,14 +165,21 @@
         "relationships" : [ {
           "description" : "Перенаправляє гравця на вхід через Steam",
           "destinationId" : "6",
-          "id" : "26",
+          "id" : "41",
           "sourceId" : "9",
           "tags" : "Relationship",
           "technology" : "OpenID 2.0/HTTPS"
         }, {
           "description" : "Викликає REST API",
           "destinationId" : "11",
-          "id" : "27",
+          "id" : "42",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає запити із сесійним токеном",
+          "destinationId" : "12",
+          "id" : "46",
           "sourceId" : "9",
           "tags" : "Relationship",
           "technology" : "JSON/HTTPS"
@@ -190,7 +197,7 @@
         "relationships" : [ {
           "description" : "Доставляє файли застосунку в браузер",
           "destinationId" : "9",
-          "id" : "25",
+          "id" : "40",
           "sourceId" : "10",
           "tags" : "Relationship",
           "technology" : "HTTPS"
@@ -198,6 +205,368 @@
         "tags" : "Element,Container",
         "technology" : "nginx"
       }, {
+        "components" : [ {
+          "description" : "Перевіряє сесію та роль користувача; запит без потрібної ролі відхиляє з HTTP 403 (UC-01, QR-03)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "12",
+          "name" : "Фільтр безпеки",
+          "properties" : {
+            "structurizr.dsl.identifier" : "secFilter"
+          },
+          "relationships" : [ {
+            "description" : "Передає перевірений запит",
+            "destinationId" : "13",
+            "id" : "47",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Передає запит куратора або заявника",
+            "destinationId" : "14",
+            "id" : "48",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Передає запит адміністратора чи видавця",
+            "destinationId" : "15",
+            "id" : "49",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Передає запит автора",
+            "destinationId" : "16",
+            "id" : "50",
+            "sourceId" : "12",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Security"
+        }, {
+          "description" : "Приймає запити входу, прив'язки Steam і роботи з профілями модифікацій (UC-01 – UC-07)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Контролер облікових записів і профілів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accountCtl"
+          },
+          "relationships" : [ {
+            "description" : "Вхід і прив'язка Steam",
+            "destinationId" : "17",
+            "id" : "51",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Операції з профілями",
+            "destinationId" : "18",
+            "id" : "52",
+            "sourceId" : "13",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Web, REST-контролер"
+        }, {
+          "description" : "Приймає запити форми модерації та звернення гравців і авторів (UC-08, UC-11 – UC-14)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "14",
+          "name" : "Контролер модерації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "modCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає рішення куратора та звернення",
+            "destinationId" : "20",
+            "id" : "53",
+            "sourceId" : "14",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Web, REST-контролер"
+        }, {
+          "description" : "Приймає запити каталогу ігор, офіційної несумісності, статистики та центру сповіщень (UC-15 – UC-17)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "Контролер адміністрування й сповіщень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adminCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає дії адміністратора й видавця, запит сповіщень",
+            "destinationId" : "21",
+            "id" : "54",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Web, REST-контролер"
+        }, {
+          "description" : "Приймає запити форми публікації модифікації (UC-09)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "16",
+          "name" : "Контролер публікацій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "pubCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає дані публікації",
+            "destinationId" : "22",
+            "id" : "55",
+            "sourceId" : "16",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Web, REST-контролер"
+        }, {
+          "description" : "Вхід за паролем і через Steam OpenID, прив'язка Steam, верифікація ліцензії гри (UC-01 – UC-03)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "17",
+          "name" : "Сервіс облікових записів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accountSvc"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє вхід і отримує перелік ігор гравця",
+            "destinationId" : "24",
+            "id" : "61",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Читає й зберігає користувачів і верифікації ліцензій",
+            "destinationId" : "25",
+            "id" : "62",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Створення й зміна профілів, ручна зміна Load Order, експорт та імпорт маніфесту (UC-04, UC-06, UC-07)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "18",
+          "name" : "Керування профілями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "profileMgr"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє ліцензію гри (UC-03)",
+            "destinationId" : "17",
+            "id" : "56",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Перевіряє сумісність профілю (UC-05)",
+            "destinationId" : "19",
+            "id" : "57",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Читає й зберігає профілі та чинні декларації",
+            "destinationId" : "25",
+            "id" : "63",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Будує граф залежностей, шукає відсутні залежності й конфлікти, обчислює Load Order топологічним сортуванням (UC-05)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "19",
+          "name" : "Сервіс сумісності",
+          "properties" : {
+            "structurizr.dsl.identifier" : "compatSvc"
+          },
+          "tags" : "Element,Component",
+          "technology" : "Java-модуль"
+        }, {
+          "description" : "Черга модерації, схвалення й відхилення версій, статуси якості, розгляд скарг, звітів і апеляцій (UC-08, UC-11 – UC-14)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "20",
+          "name" : "Керування модерацією",
+          "properties" : {
+            "structurizr.dsl.identifier" : "modMgr"
+          },
+          "relationships" : [ {
+            "description" : "Передає результат модерації для сповіщення автора",
+            "destinationId" : "21",
+            "id" : "60",
+            "sourceId" : "20",
+            "tags" : "Relationship,Async",
+            "technology" : "подія Spring"
+          }, {
+            "description" : "Знаходить і зберігає агрегат «Модифікація» та звернення",
+            "destinationId" : "25",
+            "id" : "64",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Центр сповіщень, каталог ігор, офіційна несумісність і сповіщення гравців, статистика (UC-15 – UC-17)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "21",
+          "name" : "Сервіс сповіщень і адміністрування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "adminSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає сповіщення, ігри та позначки несумісності",
+            "destinationId" : "25",
+            "id" : "65",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Перевіряє дані, створює модифікацію й версію з деклараціями, завантажує файли, запускає автоперевірку (UC-09)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "22",
+          "name" : "Керування публікацією",
+          "properties" : {
+            "structurizr.dsl.identifier" : "pubMgr"
+          },
+          "relationships" : [ {
+            "description" : "Запускає автоперевірку (UC-10)",
+            "destinationId" : "23",
+            "id" : "58",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Передає результат автоперевірки для сповіщення автора",
+            "destinationId" : "21",
+            "id" : "59",
+            "sourceId" : "22",
+            "tags" : "Relationship,Async",
+            "technology" : "подія Spring"
+          }, {
+            "description" : "Зберігає агрегат «Модифікація»",
+            "destinationId" : "25",
+            "id" : "66",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Завантажує архів і скріншоти",
+            "destinationId" : "26",
+            "id" : "67",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Перевіряє цілісність архіву й декларації нової версії (UC-10)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "23",
+          "name" : "Сервіс автоперевірки",
+          "properties" : {
+            "structurizr.dsl.identifier" : "autoCheck"
+          },
+          "relationships" : [ {
+            "description" : "Читає каталог модифікацій і декларації",
+            "destinationId" : "25",
+            "id" : "68",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          }, {
+            "description" : "Отримує архів для перевірки",
+            "destinationId" : "26",
+            "id" : "69",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "виклик методу"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring-сервіс"
+        }, {
+          "description" : "Реалізує порт ІСервісSteam: перевірка входу OpenID і запит GetOwnedGames з тайм-аутом і запобіжником (патерн Adapter, QR-04)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "24",
+          "name" : "Адаптер Steam",
+          "properties" : {
+            "structurizr.dsl.identifier" : "steamAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє вхід і викликає GetOwnedGames",
+            "destinationId" : "6",
+            "id" : "70",
+            "sourceId" : "24",
+            "tags" : "Relationship",
+            "technology" : "OpenID 2.0, JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring RestClient, Resilience4j"
+        }, {
+          "description" : "Реалізують ІРепозиторійМодифікацій і репозиторії профілів, користувачів, каталогу, звернень і сповіщень (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "25",
+          "name" : "Репозиторії MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "27",
+            "id" : "71",
+            "sourceId" : "25",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP (JDBC)"
+          } ],
+          "tags" : "Element,Component,Repositories",
+          "technology" : "Spring Data JPA"
+        }, {
+          "description" : "Реалізує порт ІСховищеФайлів: PutObject і GetObject з повторними спробами (патерн Adapter, QR-08)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "26",
+          "name" : "Адаптер S3",
+          "properties" : {
+            "structurizr.dsl.identifier" : "s3Adapter"
+          },
+          "relationships" : [ {
+            "description" : "Викликає PutObject і GetObject з повторними спробами",
+            "destinationId" : "7",
+            "id" : "72",
+            "sourceId" : "26",
+            "tags" : "Relationship",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "AWS SDK for Java"
+        } ],
         "description" : "Модульний моноліт: логіка всіх прецедентів, перевірка сумісності й обчислення Load Order, перевірка ролей, інтеграція зі Steam і S3, сповіщення",
         "documentation" : { },
         "id" : "11",
@@ -208,21 +577,21 @@
         "relationships" : [ {
           "description" : "Перевіряє вхід через Steam і отримує перелік ігор гравця",
           "destinationId" : "6",
-          "id" : "28",
+          "id" : "43",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "OpenID 2.0, JSON/HTTPS"
         }, {
           "description" : "Завантажує й отримує архіви та скріншоти",
           "destinationId" : "7",
-          "id" : "29",
+          "id" : "44",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "S3 API/HTTPS"
         }, {
           "description" : "Читає й записує дані",
-          "destinationId" : "12",
-          "id" : "30",
+          "destinationId" : "27",
+          "id" : "45",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "SQL/TCP (JDBC)"
@@ -232,7 +601,7 @@
       }, {
         "description" : "Користувачі, каталог ігор, модифікації, версії, файли, декларації, профілі, звернення, сповіщення (13 таблиць)",
         "documentation" : { },
-        "id" : "12",
+        "id" : "27",
         "name" : "База даних mod_compatibility",
         "properties" : {
           "structurizr.dsl.identifier" : "db"
@@ -263,6 +632,13 @@
           "id" : "3",
           "status" : "Accepted",
           "title" : "Центр сповіщень у застосунку замість зовнішньої служби"
+        }, {
+          "content" : "# 4. Внутрішня будова API-застосунку: шари з портами й адаптерами\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nНа проєктному рівні ЛР № 7 класи розподілено за шаблоном Boundary–Control–Entity і застосовано патерни Repository та Adapter: класи керування КеруванняПублікацією, КеруванняМодерацією і СервісАвтоперевірки залежать від інтерфейсів ІРепозиторійМодифікацій та ІСховищеФайлів, а не від MySQL чи API S3. Вимоги, які впливають на внутрішню будову API-застосунку:\n\n- контроль доступу за ролями з помилкою HTTP 403 (QR-03) має виконуватися для всіх запитів однаково, а не в кожному прецеденті окремо;\n- збій Steam Web API не повинен переривати інші функції (QR-04), а завантаження файлів у сховище має повторюватися після обриву з'єднання (QR-08) – ці правила потрібно зосередити в одному місці;\n- перевірка сумісності профілю (UC-05) – алгоритмічне ядро системи з вимогою до часу (QR-01), яке потрібно тестувати окремо від бази даних;\n- сховище файлів описано як будь-який S3-сумісний сервіс (DEP-02), тобто його можуть замінити.\n\n## Рішення\n\nAPI-застосунок поділено на три шари, які на діаграмі компонентів показано групами:\n\n- шар представлення – Фільтр безпеки (Spring Security, перевірка сесії та ролі для всіх запитів) і REST-контролери, що приймають запити форм веб-застосунку;\n- шар застосунку й домену – сервіси прецедентів (класи керування ЛР № 7), доменні класи ЛР № 7 та інтерфейси-порти ІРепозиторійМодифікацій, ІСховищеФайлів і новий порт ІСервісSteam;\n- шар інфраструктури – адаптери, що реалізують порти: Репозиторії MySQL (патерн Repository), Адаптер S3 і Адаптер Steam (патерн Adapter).\n\nКонтролери звертаються лише до сервісів, сервіси – до портів, а до бази даних і зовнішніх систем звертаються тільки компоненти шару інфраструктури. Сервіс сумісності не працює з базою даних: Керування профілями передає йому склад профілю й чинні декларації, а результат зберігає саме.\n\n## Альтернативи\n\n1. Класична трирівнева будова з прямим доступом сервісів до ORM (сутності JPA і запити в сервісах) – відхилено: логіка прецедентів залежала б від Hibernate і схеми бази даних, а тести логіки потребували б бази даних; це суперечило б патернам Repository та Adapter з ЛР № 7.\n2. «Товсті» контролери MVC, що самі виконують логіку – відхилено: обробка HTTP змішалася б із логікою прецедентів, а перевірку ролей довелося б повторювати в кожному контролері.\n\n## Наслідки\n\n- Межі шарів і модулів видно на діаграмі компонентів; зміна СКБД чи постачальника S3 зачіпає лише компоненти шару інфраструктури.\n- Логіку прецедентів і перевірку сумісності можна тестувати з підставними реалізаціями портів, без бази даних і зовнішніх систем.\n- З'являється більше інтерфейсів і класів-перетворювачів між доменними класами та сутностями JPA.\n- Діаграма компонентів виявила класи й інтерфейси, яких немає в ЛР № 7 (сервіси для UC-01 – UC-07 і UC-12 – UC-17, порт ІСервісSteam, реалізації репозиторіїв інших агрегатів); ці уточнення зафіксовано у звіті ЛР № 8.\n",
+          "date" : "2026-12-12T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "4",
+          "status" : "Accepted",
+          "title" : "Внутрішня будова API-застосунку: шари з портами й адаптерами"
         } ]
       },
       "id" : "8",
@@ -273,7 +649,7 @@
       "relationships" : [ {
         "description" : "Підтверджує обліковий запис Steam і отримує перелік ігор гравця",
         "destinationId" : "6",
-        "id" : "18",
+        "id" : "33",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -282,7 +658,7 @@
       }, {
         "description" : "Зберігає файли модифікацій і отримує архіви для перевірки",
         "destinationId" : "7",
-        "id" : "19",
+        "id" : "34",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -300,13 +676,199 @@
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
+    "componentViews" : [ {
+      "containerId" : "11",
+      "description" : "Діаграма компонентів контейнера API-застосунок",
+      "dimensions" : {
+        "height" : 4379,
+        "width" : 6300
+      },
+      "elements" : [ {
+        "id" : "6",
+        "x" : 200,
+        "y" : 2993
+      }, {
+        "id" : "7",
+        "x" : 5650,
+        "y" : 2993
+      }, {
+        "id" : "9",
+        "x" : 2831,
+        "y" : 193
+      }, {
+        "id" : "12",
+        "x" : 2831,
+        "y" : 643
+      }, {
+        "id" : "13",
+        "x" : 1425,
+        "y" : 1143
+      }, {
+        "id" : "14",
+        "x" : 2550,
+        "y" : 1143
+      }, {
+        "id" : "15",
+        "x" : 3300,
+        "y" : 1143
+      }, {
+        "id" : "16",
+        "x" : 4050,
+        "y" : 1143
+      }, {
+        "id" : "17",
+        "x" : 1050,
+        "y" : 1743
+      }, {
+        "id" : "18",
+        "x" : 1800,
+        "y" : 1743
+      }, {
+        "id" : "19",
+        "x" : 1800,
+        "y" : 2343
+      }, {
+        "id" : "20",
+        "x" : 2550,
+        "y" : 1743
+      }, {
+        "id" : "21",
+        "x" : 3300,
+        "y" : 1743
+      }, {
+        "id" : "22",
+        "x" : 4050,
+        "y" : 1743
+      }, {
+        "id" : "23",
+        "x" : 4050,
+        "y" : 2343
+      }, {
+        "id" : "24",
+        "x" : 1050,
+        "y" : 2993
+      }, {
+        "id" : "25",
+        "x" : 1800,
+        "y" : 2993
+      }, {
+        "id" : "26",
+        "x" : 4800,
+        "y" : 2993
+      }, {
+        "id" : "27",
+        "x" : 2925,
+        "y" : 3693
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: Система управління залежностями та забезпечення сумісності ігрових модифікацій - API-застосунок",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62",
+        "vertices" : [ {
+          "x" : 1650,
+          "y" : 2218
+        }, {
+          "x" : 1700,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "63",
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 2218
+        }, {
+          "x" : 2400,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "64",
+        "vertices" : [ {
+          "x" : 2775,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "65",
+        "vertices" : [ {
+          "x" : 3525,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "66",
+        "vertices" : [ {
+          "x" : 3900,
+          "y" : 2218
+        }, {
+          "x" : 3900,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "67",
+        "vertices" : [ {
+          "x" : 4625,
+          "y" : 2218
+        } ]
+      }, {
+        "id" : "68",
+        "vertices" : [ {
+          "x" : 4275,
+          "y" : 2978
+        } ]
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71"
+      }, {
+        "id" : "72"
+      } ],
+      "title" : "Діаграма компонентів (Component) - контейнер API-застосунок"
+    } ],
     "configuration" : {
-      "lastSavedView" : "Containers",
+      "lastSavedView" : "Components",
       "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
           "shape" : "WebBrowser",
           "tag" : "Browser"
+        }, {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
         }, {
           "background" : "#438dd5",
           "tag" : "Container"
@@ -323,6 +885,9 @@
           "background" : "#08427b",
           "shape" : "Person",
           "tag" : "Person"
+        }, {
+          "tag" : "Repositories",
+          "width" : 2700
         }, {
           "background" : "#1168bd",
           "tag" : "Software System"
@@ -392,7 +957,7 @@
         "x" : 1299,
         "y" : 1393
       }, {
-        "id" : "12",
+        "id" : "27",
         "x" : 1299,
         "y" : 1943
       } ],
@@ -401,27 +966,27 @@
       "name" : "Container View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
       "order" : 2,
       "relationships" : [ {
-        "id" : "20"
+        "id" : "35"
       }, {
-        "id" : "21"
+        "id" : "36"
       }, {
-        "id" : "22"
+        "id" : "37"
       }, {
-        "id" : "23"
+        "id" : "38"
       }, {
-        "id" : "24"
+        "id" : "39"
       }, {
-        "id" : "25"
+        "id" : "40"
       }, {
-        "id" : "26"
+        "id" : "41"
       }, {
-        "id" : "27"
+        "id" : "42"
       }, {
-        "id" : "28"
+        "id" : "43"
       }, {
-        "id" : "29"
+        "id" : "44"
       }, {
-        "id" : "30"
+        "id" : "45"
       } ],
       "softwareSystemId" : "8",
       "title" : "Діаграма контейнерів (Container) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
@@ -473,19 +1038,19 @@
       "name" : "System Context View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
       "order" : 1,
       "relationships" : [ {
-        "id" : "13"
+        "id" : "28"
       }, {
-        "id" : "14"
+        "id" : "29"
       }, {
-        "id" : "15"
+        "id" : "30"
       }, {
-        "id" : "16"
+        "id" : "31"
       }, {
-        "id" : "17"
+        "id" : "32"
       }, {
-        "id" : "18"
+        "id" : "33"
       }, {
-        "id" : "19"
+        "id" : "34"
       } ],
       "softwareSystemId" : "8",
       "title" : "Діаграма системного контексту (System Context) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
