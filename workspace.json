@@ -5,10 +5,218 @@
   "description" : "Модель C4 системи (ЛР № 8, Кравець Данило, ОІ-33)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedAgent" : "structurizr/diagrams/ef57feed-50a0-4470-b0b2-a0ce61c31888",
-  "lastModifiedDate" : "2026-12-12T10:19:12Z",
-  "lastModifiedUser" : "312552874",
+  "lastModifiedDate" : "2026-12-12T10:34:28Z",
   "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "9",
+        "environment" : "Production",
+        "id" : "74",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API",
+          "destinationId" : "80",
+          "id" : "81",
+          "linkedRelationshipId" : "42",
+          "sourceId" : "74",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Перенаправляє гравця на вхід через Steam",
+          "destinationId" : "87",
+          "id" : "88",
+          "linkedRelationshipId" : "41",
+          "sourceId" : "74",
+          "technology" : "OpenID 2.0/HTTPS"
+        }, {
+          "description" : "Завантажує застосунок і надсилає запити /api",
+          "destinationId" : "77",
+          "id" : "93",
+          "sourceId" : "74",
+          "tags" : "Relationship",
+          "technology" : "HTTPS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "environment" : "Production",
+      "id" : "73",
+      "instances" : "1",
+      "name" : "Пристрій користувача",
+      "properties" : {
+        "structurizr.dsl.identifier" : "9470a1e4-61b5-48bd-b78e-ade4193462e2"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК, веб-браузер"
+    }, {
+      "children" : [ {
+        "containerInstances" : [ {
+          "containerId" : "10",
+          "environment" : "Production",
+          "id" : "78",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "webserverInst"
+          },
+          "relationships" : [ {
+            "description" : "Доставляє файли застосунку в браузер",
+            "destinationId" : "74",
+            "id" : "79",
+            "linkedRelationshipId" : "40",
+            "sourceId" : "78",
+            "technology" : "HTTPS"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "11",
+          "environment" : "Production",
+          "id" : "80",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiInst"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "84",
+            "id" : "85",
+            "linkedRelationshipId" : "45",
+            "sourceId" : "80",
+            "technology" : "SQL/TCP (JDBC)"
+          }, {
+            "description" : "Перевіряє вхід через Steam і отримує перелік ігор гравця",
+            "destinationId" : "87",
+            "id" : "89",
+            "linkedRelationshipId" : "43",
+            "sourceId" : "80",
+            "technology" : "OpenID 2.0, JSON/HTTPS"
+          }, {
+            "description" : "Завантажує й отримує архіви та скріншоти",
+            "destinationId" : "91",
+            "id" : "92",
+            "linkedRelationshipId" : "44",
+            "sourceId" : "80",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "76",
+        "infrastructureNodes" : [ {
+          "description" : "Завершує HTTPS (сертифікат Let's Encrypt), передає запити до файлів застосунку веб-серверу, а запити /api - API-застосунку",
+          "environment" : "Production",
+          "id" : "77",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити до файлів застосунку",
+            "destinationId" : "78",
+            "id" : "94",
+            "sourceId" : "77",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 80"
+          }, {
+            "description" : "Передає запити /api",
+            "destinationId" : "80",
+            "id" : "95",
+            "sourceId" : "77",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8080"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "Caddy"
+        } ],
+        "instances" : "1",
+        "name" : "Сервер застосунків",
+        "properties" : {
+          "structurizr.dsl.identifier" : "e576a663-ed01-4e9f-9bcb-bd9d01f8a664"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS, Docker Engine, Docker Compose"
+      }, {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "27",
+            "environment" : "Production",
+            "id" : "84",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "83",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "651c00de-d2d7-4099-b081-61ad29115892"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8 Community Server, щоденне резервне копіювання"
+        } ],
+        "environment" : "Production",
+        "id" : "82",
+        "instances" : "1",
+        "name" : "Сервер бази даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "70d3ebe9-10b4-4d5d-9824-62eb69b1b1ee"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS"
+      } ],
+      "environment" : "Production",
+      "id" : "75",
+      "instances" : "1",
+      "name" : "Хмарний провайдер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "54cc448c-be91-45b6-b02b-019e3bc98df6"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "IaaS, регіон EU, приватна мережа; брандмауер відкриває ззовні лише порт 443"
+    }, {
+      "environment" : "Production",
+      "id" : "86",
+      "instances" : "1",
+      "name" : "Valve",
+      "properties" : {
+        "structurizr.dsl.identifier" : "f96eed44-ff58-456a-97c9-67e1b0d86eaa"
+      },
+      "softwareSystemInstances" : [ {
+        "environment" : "Production",
+        "id" : "87",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "steamInst"
+        },
+        "softwareSystemId" : "6",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node",
+      "technology" : "Інфраструктура Steam"
+    }, {
+      "environment" : "Production",
+      "id" : "90",
+      "instances" : "1",
+      "name" : "Постачальник об'єктного сховища",
+      "properties" : {
+        "structurizr.dsl.identifier" : "4927ecfc-f79e-42ed-94c6-4976d7fe0252"
+      },
+      "softwareSystemInstances" : [ {
+        "environment" : "Production",
+        "id" : "91",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "s3Inst"
+        },
+        "softwareSystemId" : "7",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node",
+      "technology" : "S3-сумісне хмарне сховище"
+    } ],
     "people" : [ {
       "description" : "Прив'язує обліковий запис Steam, формує профілі модифікацій для своїх ігор, подає скарги та звіти про конфлікти",
       "id" : "1",
@@ -619,7 +827,7 @@
           "status" : "Accepted",
           "title" : "Архітектурний стиль: клієнт-сервер із модульним монолітом"
         }, {
-          "content" : "# 2. Технології контейнерів: React, nginx, Spring Boot, MySQL\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nДля контейнерів, визначених в ADR-01, потрібно обрати технології. Обмеження та вимоги, що впливають на вибір:\n\n- база даних уже спроєктована для MySQL (ЛР № 4), а файли модифікацій зберігаються в S3-сумісному хмарному сховищі (DEP-02);\n- вхід через Steam виконується за протоколом OpenID 2.0, а перевірка ліцензії – методом GetOwnedGames Steam Web API (FR-01, FR-02);\n- дії зі створення, публікації та модерації доступні лише користувачам із відповідною роллю, інакше – помилка HTTP 403 (QR-03);\n- збій Steam Web API не повинен переривати роботу інших функцій (QR-04);\n- завантаження файлу до 500 МБ має автоматично повторюватися після короткочасної втрати з'єднання (QR-08);\n- на проєктному рівні ЛР № 7 застосовано патерни Repository та Adapter, а доменна модель містить 12 класів-сутностей, 13 перелічень і 3 складені типи.\n\n## Рішення\n\n- Веб-застосунок – TypeScript і React (SPA).\n- Веб-сервер – nginx: роздає статичні файли SPA і є єдиною точкою входу HTTPS (деталі – на діаграмі розгортання).\n- API-застосунок – Java 21 і Spring Boot: Spring Web (REST API), Spring Security (ролі, QR-03), Spring Data JPA (репозиторії, патерн Repository), AWS SDK for Java (робота з S3, повторні спроби й завантаження частинами, QR-08), Resilience4j (тайм-аути й запобіжник для викликів Steam, QR-04).\n- База даних – MySQL 8 (ЛР № 4).\n- Усі серверні контейнери запускаються в Docker (у ЛР № 4 MySQL уже розгортався в Docker).\n\n## Альтернативи\n\n1. Python і FastAPI – прийнятна альтернатива, але для ролей, репозиторіїв і повторних спроб довелося б більше писати вручну, а доменну модель ЛР № 7 зі складеними типами й переліченнями менш зручно переносити в мову з динамічною типізацією.\n2. Node.js і Express – прийнятна альтернатива з тими самими недоліками; перевагою була б одна мова з веб-застосунком.\n3. Роздавати SPA самим API-застосунком (без окремого веб-сервера) – відхилено: оновлення інтерфейсу вимагало б перезбирання API, а nginx ефективніше роздає статичні файли і завершує HTTPS для всієї системи.\n\n## Наслідки\n\n- Spring Security, Spring Data, AWS SDK і Resilience4j дають готові засоби для QR-03, QR-04 і QR-08 та патерну Repository з ЛР № 7.\n- Статична типізація Java відповідає доменній моделі ЛР № 7 (перелічення, складені типи НомерВерсії, ОбмеженняВерсії, ОписФайлу).\n- API-застосунок на JVM потребує більше пам'яті, ніж аналог на Python чи Node.js.\n- Spring Security не підтримує протокол OpenID 2.0, тому вхід через Steam реалізується власним обробником (перевірка відповіді Steam запитом check_authentication).\n",
+          "content" : "# 2. Технології контейнерів: React, nginx, Spring Boot, MySQL\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nДля контейнерів, визначених в ADR-01, потрібно обрати технології. Обмеження та вимоги, що впливають на вибір:\n\n- база даних уже спроєктована для MySQL (ЛР № 4), а файли модифікацій зберігаються в S3-сумісному хмарному сховищі (DEP-02);\n- вхід через Steam виконується за протоколом OpenID 2.0, а перевірка ліцензії – методом GetOwnedGames Steam Web API (FR-01, FR-02);\n- дії зі створення, публікації та модерації доступні лише користувачам із відповідною роллю, інакше – помилка HTTP 403 (QR-03);\n- збій Steam Web API не повинен переривати роботу інших функцій (QR-04);\n- завантаження файлу до 500 МБ має автоматично повторюватися після короткочасної втрати з'єднання (QR-08);\n- на проєктному рівні ЛР № 7 застосовано патерни Repository та Adapter, а доменна модель містить 12 класів-сутностей, 13 перелічень і 3 складені типи.\n\n## Рішення\n\n- Веб-застосунок – TypeScript і React (SPA).\n- Веб-сервер – nginx: роздає статичні файли SPA (образ веб-застосунку на основі nginx). HTTPS завершує зворотний проксі на сервері застосунків (ADR-05).\n- API-застосунок – Java 21 і Spring Boot: Spring Web (REST API), Spring Security (ролі, QR-03), Spring Data JPA (репозиторії, патерн Repository), AWS SDK for Java (робота з S3, повторні спроби й завантаження частинами, QR-08), Resilience4j (тайм-аути й запобіжник для викликів Steam, QR-04).\n- База даних – MySQL 8 (ЛР № 4).\n- Усі серверні контейнери запускаються в Docker (у ЛР № 4 MySQL уже розгортався в Docker).\n\n## Альтернативи\n\n1. Python і FastAPI – прийнятна альтернатива, але для ролей, репозиторіїв і повторних спроб довелося б більше писати вручну, а доменну модель ЛР № 7 зі складеними типами й переліченнями менш зручно переносити в мову з динамічною типізацією.\n2. Node.js і Express – прийнятна альтернатива з тими самими недоліками; перевагою була б одна мова з веб-застосунком.\n3. Роздавати SPA самим API-застосунком (без окремого веб-сервера) – відхилено: оновлення інтерфейсу вимагало б перезбирання API, а nginx ефективніше роздає статичні файли й дозволяє оновлювати інтерфейс незалежно від API.\n\n## Наслідки\n\n- Spring Security, Spring Data, AWS SDK і Resilience4j дають готові засоби для QR-03, QR-04 і QR-08 та патерну Repository з ЛР № 7.\n- Статична типізація Java відповідає доменній моделі ЛР № 7 (перелічення, складені типи НомерВерсії, ОбмеженняВерсії, ОписФайлу).\n- API-застосунок на JVM потребує більше пам'яті, ніж аналог на Python чи Node.js.\n- Spring Security не підтримує протокол OpenID 2.0, тому вхід через Steam реалізується власним обробником (перевірка відповіді Steam запитом check_authentication).\n",
           "date" : "2026-12-12T00:00:00Z",
           "format" : "Markdown",
           "id" : "2",
@@ -639,6 +847,13 @@
           "id" : "4",
           "status" : "Accepted",
           "title" : "Внутрішня будова API-застосунку: шари з портами й адаптерами"
+        }, {
+          "content" : "# 5. Розгортання Production: сервер застосунків і окремий сервер бази даних у хмарі\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nПотрібно визначити, де й як виконуються контейнери, обрані в ADR-01 і ADR-02. Вимоги, які впливають на розгортання:\n\n- місячна доступність каталогу й керування профілем – не менше 99,0 % (QR-02), тобто допустимо близько 7 годин простою на місяць;\n- обчислення Load Order для профілю зі 100 модифікацій – не довше 2 с для 95 % запитів (QR-01);\n- доступ до дій за ролями (QR-03) і захист персональних даних Steam-акаунта (ЛР № 1, табл. 9.2) – дані між браузером і системою не повинні передаватися відкрито, а база даних не повинна бути доступна з інтернету;\n- файли модифікацій зберігаються в зовнішньому S3-сумісному сховищі (DEP-02), а дані про ліцензії надає Steam (DEP-01), тому ці системи розгортати не потрібно.\n\nУ ЛР № 1 немає вимог до незалежного масштабування частин системи чи до резервування на рівні кількох центрів обробки даних.\n\n## Рішення\n\nСередовище Production розміщено у хмарного IaaS-провайдера в приватній мережі:\n\n- «Сервер застосунків» – віртуальна машина (Ubuntu Server 24.04 LTS, Docker Engine і Docker Compose), на якій у Docker виконуються Веб-сервер (nginx) і API-застосунок, а також інфраструктурний вузол «Зворотний проксі» (Caddy);\n- зворотний проксі завершує HTTPS (сертифікат Let's Encrypt), передає запити до файлів застосунку веб-серверу, а запити /api – API-застосунку;\n- «Сервер бази даних» – окрема віртуальна машина з MySQL 8 і щоденним резервним копіюванням;\n- брандмауер хмарного провайдера відкриває ззовні лише порт 443 сервера застосунків, а порт MySQL доступний тільки в приватній мережі;\n- Docker перезапускає контейнери після збою (політика restart: unless-stopped), а стан API-застосунку перевіряється запитом health check.\n\nКожен контейнер запущено в одному екземплярі.\n\n## Альтернативи\n\n1. Кластер Kubernetes із кількома екземплярами API та балансувальником – відхилено: QR-02 (99 %) досягається перезапуском контейнерів на одному сервері, а кластер значно ускладнює розгортання й супровід без вимоги, яка б цього потребувала.\n2. Усі контейнери разом із MySQL на одній віртуальній машині – прийнятно для тестового середовища, але для Production відхилено: база даних конкурувала б за ресурси з API-застосунком (ризик для QR-01), а резервне копіювання й оновлення сервера застосунків зачіпали б базу даних.\n3. Керована хмарна база даних MySQL (DBaaS) – прийнятна альтернатива, яка спростить резервне копіювання; відкладено, бо прив'язує систему до конкретного провайдера.\n\n## Наслідки\n\n- Простий процес розгортання: один файл Docker Compose на сервері застосунків.\n- QR-02 забезпечується перезапуском контейнерів і резервними копіями бази даних; збій віртуальної машини застосунків призводить до простою до її відновлення, що прийнятно в межах 1 % на місяць.\n- База даних недоступна з інтернету, усі зовнішні запити проходять через HTTPS.\n- Для збільшення навантаження можна додати другий екземпляр API-застосунку за зворотним проксі без зміни моделі контейнерів.\n",
+          "date" : "2026-12-12T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "5",
+          "status" : "Accepted",
+          "title" : "Розгортання Production: сервер застосунків і окремий сервер бази даних у хмарі"
         } ]
       },
       "id" : "8",
@@ -670,9 +885,9 @@
   },
   "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
   "properties" : {
+    "structurizr.inspection.error" : "8",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "7",
-    "structurizr.inspection.error" : "1",
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
@@ -859,8 +1074,7 @@
       "title" : "Діаграма компонентів (Component) - контейнер API-застосунок"
     } ],
     "configuration" : {
-      "lastSavedView" : "Components",
-      "metadataSymbols" : "SquareBrackets",
+      "lastSavedView" : "Deployment",
       "styles" : {
         "elements" : [ {
           "shape" : "WebBrowser",
@@ -881,6 +1095,10 @@
         }, {
           "background" : "#8b8b8b",
           "tag" : "External"
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
         }, {
           "background" : "#08427b",
           "shape" : "Person",
@@ -990,6 +1208,168 @@
       } ],
       "softwareSystemId" : "8",
       "title" : "Діаграма контейнерів (Container) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
+    } ],
+    "deploymentViews" : [ {
+      "description" : "Діаграма розгортання, середовище Production",
+      "dimensions" : {
+        "height" : 2529,
+        "width" : 3703
+      },
+      "elements" : [ {
+        "id" : "73",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "74",
+        "x" : 249,
+        "y" : 592
+      }, {
+        "id" : "75",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "76",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "77",
+        "x" : 1049,
+        "y" : 592
+      }, {
+        "id" : "78",
+        "x" : 1749,
+        "y" : 242
+      }, {
+        "id" : "80",
+        "x" : 1749,
+        "y" : 942
+      }, {
+        "id" : "82",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "83",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "84",
+        "x" : 2799,
+        "y" : 942
+      }, {
+        "id" : "86",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "87",
+        "x" : 1249,
+        "y" : 1842
+      }, {
+        "id" : "90",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "91",
+        "x" : 2249,
+        "y" : 1842
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: Система управління залежностями та забезпечення сумісності ігрових модифікацій - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "85"
+      }, {
+        "id" : "88",
+        "vertices" : [ {
+          "x" : 474,
+          "y" : 1992
+        } ]
+      }, {
+        "id" : "89"
+      }, {
+        "id" : "92"
+      }, {
+        "id" : "93"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "95"
+      } ],
+      "softwareSystemId" : "8",
+      "title" : "Діаграма розгортання (Deployment) - середовище Production"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-09 «Опублікувати модифікацію»",
+      "elementId" : "8",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC09",
+      "name" : "Dynamic View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Підтверджує публікацію: дані, декларації, архів і скріншоти",
+        "id" : "36",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Надсилає дані публікації на перевірку",
+        "id" : "42",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Надсилає публікацію з файлами",
+        "id" : "42",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Зберігає архів і скріншоти (PutObject, повторні спроби)",
+        "id" : "44",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Зберігає модифікацію, версію «на модерації», декларації та відомості про файли",
+        "id" : "45",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Читає каталог модифікацій і декларації для автоперевірки (UC-10)",
+        "id" : "45",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Отримує архів для перевірки цілісності (UC-10)",
+        "id" : "44",
+        "order" : "7",
+        "response" : false
+      } ],
+      "title" : "Динамічна діаграма (Dynamic) - UC-09 «Опублікувати модифікацію»"
     } ],
     "systemContextViews" : [ {
       "automaticLayout" : {

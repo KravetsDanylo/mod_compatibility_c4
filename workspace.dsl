@@ -138,6 +138,35 @@ workspace "Система управління залежностями та з�
         steamAdapter -> steam "Перевіряє вхід і викликає GetOwnedGames" "OpenID 2.0, JSON/HTTPS"
         repos -> db "Читає й записує дані" "SQL/TCP (JDBC)"
         s3Adapter -> s3 "Викликає PutObject і GetObject з повторними спробами" "S3 API/HTTPS"
+
+        // Розгортання - середовище Production (ADR-05)
+        prod = deploymentEnvironment "Production" {
+            deploymentNode "Пристрій користувача" "" "ПК, веб-браузер" {
+                webInst = containerInstance web
+            }
+            deploymentNode "Хмарний провайдер" "" "IaaS, регіон EU, приватна мережа; брандмауер відкриває ззовні лише порт 443" {
+                deploymentNode "Сервер застосунків" "" "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS, Docker Engine, Docker Compose" {
+                    proxy = infrastructureNode "Зворотний проксі" "Завершує HTTPS (сертифікат Let's Encrypt), передає запити до файлів застосунку веб-серверу, а запити /api - API-застосунку" "Caddy"
+                    webserverInst = containerInstance webserver
+                    apiInst = containerInstance api
+                }
+                deploymentNode "Сервер бази даних" "" "Віртуальна машина 2 vCPU / 4 ГБ, Ubuntu Server 24.04 LTS" {
+                    deploymentNode "СКБД" "" "MySQL 8 Community Server, щоденне резервне копіювання" {
+                        dbInst = containerInstance db
+                    }
+                }
+            }
+            deploymentNode "Valve" "" "Інфраструктура Steam" {
+                steamInst = softwareSystemInstance steam
+            }
+            deploymentNode "Постачальник об'єктного сховища" "" "S3-сумісне хмарне сховище" {
+                s3Inst = softwareSystemInstance s3
+            }
+
+            webInst -> proxy "Завантажує застосунок і надсилає запити /api" "HTTPS, порт 443"
+            proxy -> webserverInst "Передає запити до файлів застосунку" "HTTP, порт 80"
+            proxy -> apiInst "Передає запити /api" "HTTP, порт 8080"
+        }
     }
 
     views {
@@ -159,6 +188,29 @@ workspace "Система управління залежностями та з�
             include *
             // зв'язок показано на діаграмі контейнерів
             exclude relationship==web->steam
+            // розташування задано вручну і зберігається у workspace.json
+        }
+
+        // Динамічна діаграма UC-09 на рівні контейнерів; кроки відповідають
+        // повідомленням діаграми послідовностей UC-09 ЛР № 7 (основний потік)
+        dynamic modsys "UC09" "Динамічна діаграма UC-09 «Опублікувати модифікацію»" {
+            title "Динамічна діаграма (Dynamic) - UC-09 «Опублікувати модифікацію»"
+            author -> web "Підтверджує публікацію: дані, декларації, архів і скріншоти"
+            web -> api "Надсилає дані публікації на перевірку"
+            web -> api "Надсилає публікацію з файлами"
+            api -> s3 "Зберігає архів і скріншоти (PutObject, повторні спроби)"
+            api -> db "Зберігає модифікацію, версію «на модерації», декларації та відомості про файли"
+            api -> db "Читає каталог модифікацій і декларації для автоперевірки (UC-10)"
+            api -> s3 "Отримує архів для перевірки цілісності (UC-10)"
+            autoLayout lr
+        }
+
+        deployment modsys prod "Deployment" "Діаграма розгортання, середовище Production" {
+            title "Діаграма розгортання (Deployment) - середовище Production"
+            include *
+            // запити браузера проходять через зворотний проксі
+            exclude relationship==webInst->apiInst
+            exclude relationship==webserverInst->webInst
             // розташування задано вручну і зберігається у workspace.json
         }
 
@@ -198,6 +250,10 @@ workspace "Система управління залежностями та з�
             }
             element "Component" {
                 background #85bbf0
+                color #000000
+            }
+            element "Infrastructure Node" {
+                background #e5e5e5
                 color #000000
             }
             // широкий блок, до якого звертаються всі сервіси шару застосунку
