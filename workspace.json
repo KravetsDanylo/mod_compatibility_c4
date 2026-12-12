@@ -5,7 +5,9 @@
   "description" : "Модель C4 системи (ЛР № 8, Кравець Данило, ОІ-33)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-12T09:15:57Z",
+  "lastModifiedAgent" : "structurizr/diagrams/116f3453-e3be-4b58-bf47-93341bcc82a0",
+  "lastModifiedDate" : "2026-12-12T09:40:15Z",
+  "lastModifiedUser" : "312552874",
   "model" : {
     "people" : [ {
       "description" : "Прив'язує обліковий запис Steam, формує профілі модифікацій для своїх ігор, подає скарги та звіти про конфлікти",
@@ -17,12 +19,19 @@
       "relationships" : [ {
         "description" : "Прив'язує Steam, формує профілі модифікацій, подає скарги й звіти про конфлікти, переглядає сповіщення",
         "destinationId" : "8",
-        "id" : "9",
+        "id" : "13",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
         "sourceId" : "1",
         "tags" : "Relationship"
+      }, {
+        "description" : "Формує профілі модифікацій, переглядає Load Order і сповіщення",
+        "destinationId" : "9",
+        "id" : "20",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -35,12 +44,19 @@
       "relationships" : [ {
         "description" : "Публікує модифікації та нові версії, подає апеляції, переглядає результат модерації",
         "destinationId" : "8",
-        "id" : "10",
+        "id" : "14",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
         "sourceId" : "2",
         "tags" : "Relationship"
+      }, {
+        "description" : "Публікує модифікації та нові версії",
+        "destinationId" : "9",
+        "id" : "21",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -53,12 +69,19 @@
       "relationships" : [ {
         "description" : "Модерує публікації, розглядає скарги й звіти про конфлікти, присвоює статуси якості",
         "destinationId" : "8",
-        "id" : "11",
+        "id" : "15",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
         "sourceId" : "3",
         "tags" : "Relationship"
+      }, {
+        "description" : "Модерує публікації, розглядає звернення",
+        "destinationId" : "9",
+        "id" : "22",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -71,12 +94,19 @@
       "relationships" : [ {
         "description" : "Додає ігри до каталогу, розглядає апеляції, переглядає звіти та статистику",
         "destinationId" : "8",
-        "id" : "12",
+        "id" : "16",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
         "sourceId" : "4",
         "tags" : "Relationship"
+      }, {
+        "description" : "Веде каталог ігор, розглядає апеляції",
+        "destinationId" : "9",
+        "id" : "23",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -89,12 +119,19 @@
       "relationships" : [ {
         "description" : "Позначає модифікації як офіційно несумісні з версією гри",
         "destinationId" : "8",
-        "id" : "13",
+        "id" : "17",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
         "sourceId" : "5",
         "tags" : "Relationship"
+      }, {
+        "description" : "Позначає модифікації як офіційно несумісні",
+        "destinationId" : "9",
+        "id" : "24",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     } ],
@@ -117,8 +154,117 @@
       },
       "tags" : "Element,Software System,External"
     }, {
+      "containers" : [ {
+        "description" : "Інтерфейс для всіх п'яти ролей: профілі й Load Order, публікація, черга модерації, звернення, каталог ігор, центр сповіщень",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Перенаправляє гравця на вхід через Steam",
+          "destinationId" : "6",
+          "id" : "26",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "OpenID 2.0/HTTPS"
+        }, {
+          "description" : "Викликає REST API",
+          "destinationId" : "11",
+          "id" : "27",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "TypeScript, React (SPA)"
+      }, {
+        "description" : "Роздає файли веб-застосунку (HTML, JS, CSS) у браузер користувача",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Веб-сервер",
+        "properties" : {
+          "structurizr.dsl.identifier" : "webserver"
+        },
+        "relationships" : [ {
+          "description" : "Доставляє файли застосунку в браузер",
+          "destinationId" : "9",
+          "id" : "25",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "nginx"
+      }, {
+        "description" : "Модульний моноліт: логіка всіх прецедентів, перевірка сумісності й обчислення Load Order, перевірка ролей, інтеграція зі Steam і S3, сповіщення",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "API-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Перевіряє вхід через Steam і отримує перелік ігор гравця",
+          "destinationId" : "6",
+          "id" : "28",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "OpenID 2.0, JSON/HTTPS"
+        }, {
+          "description" : "Завантажує й отримує архіви та скріншоти",
+          "destinationId" : "7",
+          "id" : "29",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "S3 API/HTTPS"
+        }, {
+          "description" : "Читає й записує дані",
+          "destinationId" : "12",
+          "id" : "30",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP (JDBC)"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Java 21, Spring Boot"
+      }, {
+        "description" : "Користувачі, каталог ігор, модифікації, версії, файли, декларації, профілі, звернення, сповіщення (13 таблиць)",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "База даних mod_compatibility",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL 8"
+      } ],
       "description" : "Публікація й модерація модифікацій, перевірка сумісності профілів і обчислення Load Order, верифікація ліцензії гри, центр сповіщень",
-      "documentation" : { },
+      "documentation" : {
+        "decisions" : [ {
+          "content" : "# 1. Архітектурний стиль: клієнт-сервер із модульним монолітом\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nСистема має п'ять ролей користувачів (ЛР № 6) і 17 прецедентів, але один домен – модифікації ігор. Основні прецеденти пов'язані спільними даними:\n\n- перевірка сумісності профілю (UC-05) використовує версії, їхні статуси модерації, декларації та офіційну несумісність, які створюють і змінюють інші прецеденти (UC-09, UC-11, UC-12, UC-17). Для профілю зі 100 модифікацій вона має тривати не довше 2 с (QR-01);\n- схвалення версії (UC-11) має одночасно змінити статус версії, позначити попередню версію застарілою і зробити декларації чинними (ЛР № 7, підрозділ 3.3);\n- усі дані зберігаються в одній реляційній базі даних mod_compatibility (ЛР № 4).\n\nУ ЛР № 1 немає вимог QR чи обмежень CON щодо незалежного масштабування чи розгортання окремих частин системи. Гравцю потрібен інтерактивний інтерфейс: ручна зміна порядку завантаження (FR-08) і показ конфліктів із назвами модифікацій (QR-05).\n\n## Рішення\n\nСтиль декомпозиції – клієнт-сервер із модульним монолітом на сервері:\n\n- клієнт – односторінковий веб-застосунок (SPA), який виконується в браузері, є спільним для всіх ролей і звертається до сервера через REST API (JSON/HTTPS);\n- сервер – один контейнер «API-застосунок», поділений на модулі за блоками A1–A7 IDEF0 (ЛР № 2): автентифікація й Steam, каталог ігор, публікація, модерація, профілі й перевірка сумісності, сповіщення й адміністрування;\n- одна база даних mod_compatibility;\n- статичні файли SPA роздає окремий контейнер «Веб-сервер» (ADR-02).\n\nСтиль взаємодії між контейнерами – синхронний «запит – відповідь». Брокер повідомлень не використовується. Асинхронне надсилання сповіщень з діаграм послідовностей ЛР № 7 виконується всередині API-застосунку (ADR-03).\n\n## Альтернативи\n\n1. Мікросервіси (окремі сервіси каталогу, публікації, модерації та профілів із власними базами даних) – відхилено. Перевірка сумісності потребувала б даних кількох сервісів через мережу, що ускладнює виконання QR-01, а схвалення версії – розподіленої транзакції або саги. Жодна вимога ЛР № 1 не потребує незалежного масштабування чи розгортання частин системи.\n2. Серверний MVC із генерацією сторінок (без окремого API) – відхилено. Перетягування модифікацій у Load Order (FR-08) і миттєвий показ конфліктів (QR-05) простіше реалізувати в SPA, а окремий API легше тестувати, зокрема контроль доступу для кожної ролі (QR-03).\n3. Подієва взаємодія через брокер повідомлень – відхилено. Між контейнерами немає тривалих операцій, які за вимогами QR мали б виконуватися асинхронно, а сповіщення зберігаються в базі даних (ADR-03).\n\n## Наслідки\n\n- Зміни агрегату «Модифікація» (UC-09, UC-11) виконуються в одній транзакції бази даних.\n- Перевірка сумісності працює в одному процесі з даними, без мережевих викликів між сервісами (QR-01).\n- Одне розгортання серверної частини та один журнал.\n- Масштабувати можна лише весь API-застосунок; збій API зупиняє всі функції, тому доступність (QR-02) забезпечується розгортанням (перезапуск контейнерів, ADR-05).\n- Межі модулів дозволяють за потреби пізніше виокремити окремий сервіс, наприклад модуль перевірки сумісності.\n",
+          "date" : "2026-12-12T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "1",
+          "status" : "Accepted",
+          "title" : "Архітектурний стиль: клієнт-сервер із модульним монолітом"
+        }, {
+          "content" : "# 2. Технології контейнерів: React, nginx, Spring Boot, MySQL\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nДля контейнерів, визначених в ADR-01, потрібно обрати технології. Обмеження та вимоги, що впливають на вибір:\n\n- база даних уже спроєктована для MySQL (ЛР № 4), а файли модифікацій зберігаються в S3-сумісному хмарному сховищі (DEP-02);\n- вхід через Steam виконується за протоколом OpenID 2.0, а перевірка ліцензії – методом GetOwnedGames Steam Web API (FR-01, FR-02);\n- дії зі створення, публікації та модерації доступні лише користувачам із відповідною роллю, інакше – помилка HTTP 403 (QR-03);\n- збій Steam Web API не повинен переривати роботу інших функцій (QR-04);\n- завантаження файлу до 500 МБ має автоматично повторюватися після короткочасної втрати з'єднання (QR-08);\n- на проєктному рівні ЛР № 7 застосовано патерни Repository та Adapter, а доменна модель містить 12 класів-сутностей, 13 перелічень і 3 складені типи.\n\n## Рішення\n\n- Веб-застосунок – TypeScript і React (SPA).\n- Веб-сервер – nginx: роздає статичні файли SPA і є єдиною точкою входу HTTPS (деталі – на діаграмі розгортання).\n- API-застосунок – Java 21 і Spring Boot: Spring Web (REST API), Spring Security (ролі, QR-03), Spring Data JPA (репозиторії, патерн Repository), AWS SDK for Java (робота з S3, повторні спроби й завантаження частинами, QR-08), Resilience4j (тайм-аути й запобіжник для викликів Steam, QR-04).\n- База даних – MySQL 8 (ЛР № 4).\n- Усі серверні контейнери запускаються в Docker (у ЛР № 4 MySQL уже розгортався в Docker).\n\n## Альтернативи\n\n1. Python і FastAPI – прийнятна альтернатива, але для ролей, репозиторіїв і повторних спроб довелося б більше писати вручну, а доменну модель ЛР № 7 зі складеними типами й переліченнями менш зручно переносити в мову з динамічною типізацією.\n2. Node.js і Express – прийнятна альтернатива з тими самими недоліками; перевагою була б одна мова з веб-застосунком.\n3. Роздавати SPA самим API-застосунком (без окремого веб-сервера) – відхилено: оновлення інтерфейсу вимагало б перезбирання API, а nginx ефективніше роздає статичні файли і завершує HTTPS для всієї системи.\n\n## Наслідки\n\n- Spring Security, Spring Data, AWS SDK і Resilience4j дають готові засоби для QR-03, QR-04 і QR-08 та патерну Repository з ЛР № 7.\n- Статична типізація Java відповідає доменній моделі ЛР № 7 (перелічення, складені типи НомерВерсії, ОбмеженняВерсії, ОписФайлу).\n- API-застосунок на JVM потребує більше пам'яті, ніж аналог на Python чи Node.js.\n- Spring Security не підтримує протокол OpenID 2.0, тому вхід через Steam реалізується власним обробником (перевірка відповіді Steam запитом check_authentication).\n",
+          "date" : "2026-12-12T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "2",
+          "status" : "Accepted",
+          "title" : "Технології контейнерів: React, nginx, Spring Boot, MySQL"
+        }, {
+          "content" : "# 3. Центр сповіщень у застосунку замість зовнішньої служби\n\nDate: 2026-12-12\n\n## Status\n\nAccepted\n\n## Контекст\n\nУ межі системи ЛР № 1 входить «центр сповіщень». Сповіщення надсилаються як кроки прецедентів UC-09, UC-11, UC-12, UC-14 і UC-17 (ЛР № 6). За FR-18 позначка офіційної несумісності має сповістити всіх гравців, у профілях яких є модифікація.\n\nУ ЛР № 3 процес 7.0 надсилав сповіщення одразу, тому в ЛР № 4 окремої таблиці сповіщень не створено. Зовнішньої служби сповіщень у моделях ЛР № 3 – ЛР № 7 немає: у ЛР № 7 СервісСповіщень – клас самої системи, якому результат модерації передається асинхронним повідомленням. Проте центр сповіщень має показувати сповіщення й тоді, коли користувач увійде в систему пізніше, тобто сповіщення потрібно десь зберігати.\n\n## Рішення\n\n- Сповіщення зберігаються в новій таблиці Сповіщення бази даних mod_compatibility (нове сховище D8 «Сповіщення»).\n- СервісСповіщень у API-застосунку записує сповіщення після фіксації транзакції основної дії; асинхронність з ЛР № 7 реалізується подією всередині процесу, без окремого контейнера.\n- Для FR-18 сповіщення всім гравцям створюються одним запитом до бази даних за таблицями Профіль і СкладПрофілю.\n- Веб-застосунок отримує нові сповіщення через REST API, періодично звертаючись до API-застосунку.\n\n## Альтернативи\n\n1. Сповіщення електронною поштою через зовнішню поштову службу – відхилено: це нова зовнішня система, якої немає серед залежностей ЛР № 1, а атрибут email таблиці Користувач залишається для відновлення доступу.\n2. Черга повідомлень із фоновим обробником – відхилено: немає вимоги QR щодо гарантованої доставки чи розв'язання відправника й отримувача, а брокер без такої вимоги ускладнює розгортання.\n3. Миттєва доставка через WebSocket – відхилено для першої версії: вимоги до часу доставки сповіщень у ЛР № 1 немає.\n\n## Наслідки\n\n- Змінюються моделі попередніх робіт: у ЛР № 4 додається 13-та таблиця Сповіщення, у ЛР № 3 – сховище D8; зміни зафіксовано у звіті ЛР № 8.\n- Сповіщення з'являється у веб-застосунку із затримкою до інтервалу опитування.\n- Таблиця Сповіщення постійно зростає, тому старі прочитані сповіщення потрібно періодично видаляти.\n",
+          "date" : "2026-12-12T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "3",
+          "status" : "Accepted",
+          "title" : "Центр сповіщень у застосунку замість зовнішньої служби"
+        } ]
+      },
       "id" : "8",
       "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
       "properties" : {
@@ -127,7 +273,7 @@
       "relationships" : [ {
         "description" : "Підтверджує обліковий запис Steam і отримує перелік ігор гравця",
         "destinationId" : "6",
-        "id" : "14",
+        "id" : "18",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -136,7 +282,7 @@
       }, {
         "description" : "Зберігає файли модифікацій і отримує архіви для перевірки",
         "destinationId" : "7",
-        "id" : "15",
+        "id" : "19",
         "properties" : {
           "structurizr.inspection.model.relationship.technology" : "ignore"
         },
@@ -148,16 +294,26 @@
   },
   "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
   "properties" : {
-    "structurizr.inspection.error" : "0",
-    "structurizr.dsl" : "d29ya3NwYWNlICLQodC40YHRgtC10LzQsCDRg9C/0YDQsNCy0LvRltC90L3RjyDQt9Cw0LvQtdC20L3QvtGB0YLRj9C80Lgg0YLQsCDQt9Cw0LHQtdC30L/QtdGH0LXQvdC90Y8g0YHRg9C80ZbRgdC90L7RgdGC0ZYg0ZbQs9GA0L7QstC40YUg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSIgItCc0L7QtNC10LvRjCBDNCDRgdC40YHRgtC10LzQuCAo0JvQoCDihJYgOCwg0JrRgNCw0LLQtdGG0Ywg0JTQsNC90LjQu9C+LCDQntCGLTMzKSIgewoKICAgICFpbXBsaWVkUmVsYXRpb25zaGlwcyBmYWxzZQoKICAgIGNvbmZpZ3VyYXRpb24gewogICAgICAgIHNjb3BlIHNvZnR3YXJlc3lzdGVtCiAgICB9CgogICAgbW9kZWwgewoKICAgICAgICAvLyDQntGB0L7QsdC4IC0g0L7RgdC90L7QstC90ZYg0LDQutGC0L7RgNC4INC00ZbQsNCz0YDQsNC80Lgg0L/RgNC10YbQtdC00LXQvdGC0ZbQsiDQm9CgIOKEliA2CiAgICAgICAgcGxheWVyID0gcGVyc29uICLQk9GA0LDQstC10YbRjCIgItCf0YDQuNCyJ9GP0LfRg9GUINC+0LHQu9GW0LrQvtCy0LjQuSDQt9Cw0L/QuNGBIFN0ZWFtLCDRhNC+0YDQvNGD0ZQg0L/RgNC+0YTRltC70ZYg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSDQtNC70Y8g0YHQstC+0ZfRhSDRltCz0L7RgCwg0L/QvtC00LDRlCDRgdC60LDRgNCz0Lgg0YLQsCDQt9Cy0ZbRgtC4INC/0YDQviDQutC+0L3RhNC70ZbQutGC0LgiCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINC80L7QtNC40YTRltC60LDRhtGW0ZciICLQn9GD0LHQu9GW0LrRg9GUINC80L7QtNC40YTRltC60LDRhtGW0Zcg0YLQsCDRl9GF0L3RliDQvdC+0LLRliDQstC10YDRgdGW0Zcg0Lcg0LTQtdC60LvQsNGA0LDRhtGW0Y/QvNC4INC30LDQu9C10LbQvdC+0YHRgtC10Lkg0ZYg0LrQvtC90YTQu9GW0LrRgtGW0LIiCiAgICAgICAgY3VyYXRvciA9IHBlcnNvbiAi0JrRg9GA0LDRgtC+0YAg0LrQvtC90YLQtdC90YLRgyIgItCc0L7QtNC10YDRg9GUINC90L7QstGWINC/0YPQsdC70ZbQutCw0YbRltGXLCDRgNC+0LfQs9C70Y/QtNCw0ZQg0YHQutCw0YDQs9C4INGC0LAg0LfQstGW0YLQuCDQv9GA0L4g0LrQvtC90YTQu9GW0LrRgtC4IgogICAgICAgIGFkbWluID0gcGVyc29uICLQkNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgCDRgdC40YHRgtC10LzQuCIgItCS0LXQtNC1INC60LDRgtCw0LvQvtCzINGW0LPQvtGALCDRgNC+0LfQs9C70Y/QtNCw0ZQg0LDQv9C10LvRj9GG0ZbRlyDQsNCy0YLQvtGA0ZbQsiwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0LfQstGW0YLQuCDRgtCwINGB0YLQsNGC0LjRgdGC0LjQutGDIgogICAgICAgIHB1Ymxpc2hlciA9IHBlcnNvbiAi0J/RgNC10LTRgdGC0LDQstC90LjQuiDQstC40LTQsNCy0YbRjyDQs9GA0LgiICLQn9C+0LLRltC00L7QvNC70Y/RlCDQv9GA0L4g0L7RhNGW0YbRltC50L3RgyDQvdC10YHRg9C80ZbRgdC90ZbRgdGC0Ywg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSDQtyDQvdC+0LLQuNC80Lgg0LLQtdGA0YHRltGP0LzQuCDQs9GA0LgiCgogICAgICAgIC8vINCX0L7QstC90ZbRiNC90ZYg0YHQuNGB0YLQtdC80LggLSDQtNGA0YPQs9C+0YDRj9C00L3RliDQsNC60YLQvtGA0Lgg0JvQoCDihJYgNgogICAgICAgIHN0ZWFtID0gc29mdHdhcmVTeXN0ZW0gIlN0ZWFtIFdlYiBBUEkiICLQl9C+0LLQvdGW0YjQvdGW0Lkg0YHQtdGA0LLRltGBIFZhbHZlOiDQv9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0LHQu9GW0LrQvtCy0LjQuSDQt9Cw0L/QuNGBIFN0ZWFtINGWINC/0L7QstC10YDRgtCw0ZQg0L/QtdGA0LXQu9GW0Log0ZbQs9C+0YAg0LPRgNCw0LLRhtGPIiAiRXh0ZXJuYWwiCiAgICAgICAgczMgPSBzb2Z0d2FyZVN5c3RlbSAi0KXQvNCw0YDQvdC1INGB0YXQvtCy0LjRidC1IFMzIiAi0JfQvtCy0L3RltGI0L3RlCBTMy3RgdGD0LzRltGB0L3QtSDRgdGF0L7QstC40YnQtSDQsNGA0YXRltCy0ZbQsiDRliDRgdC60YDRltC90YjQvtGC0ZbQsiDQvNC+0LTQuNGE0ZbQutCw0YbRltC5IiAiRXh0ZXJuYWwiCgogICAgICAgIC8vINCg0L7Qt9GA0L7QsdC70Y7QstCw0L3QsCDRgdC40YHRgtC10LzQsAogICAgICAgIG1vZHN5cyA9IHNvZnR3YXJlU3lzdGVtICLQodC40YHRgtC10LzQsCDRg9C/0YDQsNCy0LvRltC90L3RjyDQt9Cw0LvQtdC20L3QvtGB0YLRj9C80Lgg0YLQsCDQt9Cw0LHQtdC30L/QtdGH0LXQvdC90Y8g0YHRg9C80ZbRgdC90L7RgdGC0ZYg0ZbQs9GA0L7QstC40YUg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSIgItCf0YPQsdC70ZbQutCw0YbRltGPINC5INC80L7QtNC10YDQsNGG0ZbRjyDQvNC+0LTQuNGE0ZbQutCw0YbRltC5LCDQv9C10YDQtdCy0ZbRgNC60LAg0YHRg9C80ZbRgdC90L7RgdGC0ZYg0L/RgNC+0YTRltC70ZbQsiDRliDQvtCx0YfQuNGB0LvQtdC90L3RjyBMb2FkIE9yZGVyLCDQstC10YDQuNGE0ZbQutCw0YbRltGPINC70ZbRhtC10L3Qt9GW0Zcg0LPRgNC4LCDRhtC10L3RgtGAINGB0L/QvtCy0ZbRidC10L3RjCIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDEgLSDRgdC40YHRgtC10LzQvdC40Lkg0LrQvtC90YLQtdC60YHRgi4KICAgICAgICAvLyDQotC10YXQvdC+0LvQvtCz0ZbRlyDQvdCwINGG0YzQvtC80YMg0YDRltCy0L3RliDQvdC1INCy0LrQsNC30YPRjtGC0YzRgdGPICjQvNC10YLQvtC00LjRh9C90ZYg0LLQutCw0LfRltCy0LrQuCwg0YDQvtC30LTRltC7IDIuMyksCiAgICAgICAgLy8g0YLQvtC80YMg0L/QtdGA0LXQstGW0YDQutGDICLQt9CyJ9GP0LfQvtC6INCx0LXQtyDRgtC10YXQvdC+0LvQvtCz0ZbRlyIg0LTQu9GPINGG0LjRhSDQt9CyJ9GP0LfQutGW0LIg0LLQuNC80LrQvdC10L3Qvi4KICAgICAgICBwbGF5ZXIgLT4gbW9kc3lzICLQn9GA0LjQsifRj9C30YPRlCBTdGVhbSwg0YTQvtGA0LzRg9GUINC/0YDQvtGE0ZbQu9GWINC80L7QtNC40YTRltC60LDRhtGW0LksINC/0L7QtNCw0ZQg0YHQutCw0YDQs9C4INC5INC30LLRltGC0Lgg0L/RgNC+INC60L7QvdGE0LvRltC60YLQuCwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8iIHsKICAgICAgICAgICAgcHJvcGVydGllcyB7CiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuaW5zcGVjdGlvbi5tb2RlbC5yZWxhdGlvbnNoaXAudGVjaG5vbG9neSIgImlnbm9yZSIKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBhdXRob3IgLT4gbW9kc3lzICLQn9GD0LHQu9GW0LrRg9GUINC80L7QtNC40YTRltC60LDRhtGW0Zcg0YLQsCDQvdC+0LLRliDQstC10YDRgdGW0ZcsINC/0L7QtNCw0ZQg0LDQv9C10LvRj9GG0ZbRlywg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC30YPQu9GM0YLQsNGCINC80L7QtNC10YDQsNGG0ZbRlyIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGN1cmF0b3IgLT4gbW9kc3lzICLQnNC+0LTQtdGA0YPRlCDQv9GD0LHQu9GW0LrQsNGG0ZbRlywg0YDQvtC30LPQu9GP0LTQsNGUINGB0LrQsNGA0LPQuCDQuSDQt9Cy0ZbRgtC4INC/0YDQviDQutC+0L3RhNC70ZbQutGC0LgsINC/0YDQuNGB0LLQvtGO0ZQg0YHRgtCw0YLRg9GB0Lgg0Y/QutC+0YHRgtGWIiB7CiAgICAgICAgICAgIHByb3BlcnRpZXMgewogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmluc3BlY3Rpb24ubW9kZWwucmVsYXRpb25zaGlwLnRlY2hub2xvZ3kiICJpZ25vcmUiCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgYWRtaW4gLT4gbW9kc3lzICLQlNC+0LTQsNGUINGW0LPRgNC4INC00L4g0LrQsNGC0LDQu9C+0LPRgywg0YDQvtC30LPQu9GP0LTQsNGUINCw0L/QtdC70Y/RhtGW0ZcsINC/0LXRgNC10LPQu9GP0LTQsNGUINC30LLRltGC0Lgg0YLQsCDRgdGC0LDRgtC40YHRgtC40LrRgyIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHB1Ymxpc2hlciAtPiBtb2RzeXMgItCf0L7Qt9C90LDRh9Cw0ZQg0LzQvtC00LjRhNGW0LrQsNGG0ZbRlyDRj9C6INC+0YTRltGG0ZbQudC90L4g0L3QtdGB0YPQvNGW0YHQvdGWINC3INCy0LXRgNGB0ZbRlNGOINCz0YDQuCIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIG1vZHN5cyAtPiBzdGVhbSAi0J/RltC00YLQstC10YDQtNC20YPRlCDQvtCx0LvRltC60L7QstC40Lkg0LfQsNC/0LjRgSBTdGVhbSDRliDQvtGC0YDQuNC80YPRlCDQv9C10YDQtdC70ZbQuiDRltCz0L7RgCDQs9GA0LDQstGG0Y8iIHsKICAgICAgICAgICAgcHJvcGVydGllcyB7CiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuaW5zcGVjdGlvbi5tb2RlbC5yZWxhdGlvbnNoaXAudGVjaG5vbG9neSIgImlnbm9yZSIKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBtb2RzeXMgLT4gczMgItCX0LHQtdGA0ZbQs9Cw0ZQg0YTQsNC50LvQuCDQvNC+0LTQuNGE0ZbQutCw0YbRltC5INGWINC+0YLRgNC40LzRg9GUINCw0YDRhdGW0LLQuCDQtNC70Y8g0L/QtdGA0LXQstGW0YDQutC4IiB7CiAgICAgICAgICAgIHByb3BlcnRpZXMgewogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmluc3BlY3Rpb24ubW9kZWwucmVsYXRpb25zaGlwLnRlY2hub2xvZ3kiICJpZ25vcmUiCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgdmlld3MgewoKICAgICAgICBzeXN0ZW1Db250ZXh0IG1vZHN5cyAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyAoU3lzdGVtIENvbnRleHQpIC0g0KHQuNGB0YLQtdC80LAg0YPQv9GA0LDQstC70ZbQvdC90Y8g0LfQsNC70LXQttC90L7RgdGC0Y/QvNC4INGC0LAg0LfQsNCx0LXQt9C/0LXRh9C10L3QvdGPINGB0YPQvNGW0YHQvdC+0YHRgtGWINGW0LPRgNC+0LLQuNGFINC80L7QtNC40YTRltC60LDRhtGW0LkiCiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICAvLyDQo9C60YDQsNGX0L3RgdGM0LrRliDQvdCw0LfQstC4INGC0LjQv9GW0LIg0LXQu9C10LzQtdC90YLRltCyINC90LAg0LTRltCw0LPRgNCw0LzQsNGFIChb0J7RgdC+0LHQsF0sIFvQn9GA0L7Qs9GA0LDQvNC90LAg0YHQuNGB0YLQtdC80LBdIC4uLikKICAgICAgICB0ZXJtaW5vbG9neSB7CiAgICAgICAgICAgIHBlcnNvbiAi0J7RgdC+0LHQsCIKICAgICAgICAgICAgc29mdHdhcmVTeXN0ZW0gItCf0YDQvtCz0YDQsNC80L3QsCDRgdC40YHRgtC10LzQsCIKICAgICAgICAgICAgY29udGFpbmVyICLQmtC+0L3RgtC10LnQvdC10YAiCiAgICAgICAgICAgIGNvbXBvbmVudCAi0JrQvtC80L/QvtC90LXQvdGCIgogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0JLRg9C30L7QuyDRgNC+0LfQs9C+0YDRgtCw0L3QvdGPIgogICAgICAgICAgICBpbmZyYXN0cnVjdHVyZU5vZGUgItCG0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0L3QuNC5INCy0YPQt9C+0LsiCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAi0JfQsifRj9C30L7QuiIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsKICAgICAgICAgICAgICAgIHN0eWxlIGRhc2hlZAogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "7",
+    "structurizr.inspection.error" : "1",
     "structurizr.inspection.warning" : "0"
   },
   "views" : {
     "configuration" : {
+      "lastSavedView" : "Containers",
+      "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
           "color" : "#ffffff",
           "tag" : "Element"
         }, {
@@ -172,6 +328,9 @@
           "tag" : "Software System"
         } ],
         "relationships" : [ {
+          "style" : "Dotted",
+          "tag" : "Async"
+        }, {
           "style" : "Dashed",
           "tag" : "Relationship"
         } ]
@@ -186,6 +345,87 @@
         "softwareSystem" : "Програмна система"
       }
     },
+    "containerViews" : [ {
+      "description" : "Діаграма контейнерів",
+      "dimensions" : {
+        "height" : 2629,
+        "width" : 3300
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 199,
+        "y" : 143
+      }, {
+        "id" : "2",
+        "x" : 749,
+        "y" : 143
+      }, {
+        "id" : "3",
+        "x" : 1299,
+        "y" : 143
+      }, {
+        "id" : "4",
+        "x" : 1849,
+        "y" : 143
+      }, {
+        "id" : "5",
+        "x" : 2399,
+        "y" : 143
+      }, {
+        "id" : "6",
+        "x" : 449,
+        "y" : 1118
+      }, {
+        "id" : "7",
+        "x" : 2795,
+        "y" : 1390
+      }, {
+        "id" : "9",
+        "x" : 1299,
+        "y" : 843
+      }, {
+        "id" : "10",
+        "x" : 2049,
+        "y" : 843
+      }, {
+        "id" : "11",
+        "x" : 1299,
+        "y" : 1393
+      }, {
+        "id" : "12",
+        "x" : 1299,
+        "y" : 1943
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "20"
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      } ],
+      "softwareSystemId" : "8",
+      "title" : "Діаграма контейнерів (Container) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
+    } ],
     "systemContextViews" : [ {
       "automaticLayout" : {
         "edgeSeparation" : 50,
@@ -233,19 +473,19 @@
       "name" : "System Context View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
       "order" : 1,
       "relationships" : [ {
-        "id" : "10"
-      }, {
-        "id" : "11"
-      }, {
-        "id" : "12"
-      }, {
         "id" : "13"
       }, {
         "id" : "14"
       }, {
         "id" : "15"
       }, {
-        "id" : "9"
+        "id" : "16"
+      }, {
+        "id" : "17"
+      }, {
+        "id" : "18"
+      }, {
+        "id" : "19"
       } ],
       "softwareSystemId" : "8",
       "title" : "Діаграма системного контексту (System Context) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
