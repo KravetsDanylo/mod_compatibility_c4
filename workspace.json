@@ -1,0 +1,254 @@
+{
+  "configuration" : {
+    "scope" : "SoftwareSystem"
+  },
+  "description" : "Модель C4 системи (ЛР № 8, Кравець Данило, ОІ-33)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-12T09:15:57Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Прив'язує обліковий запис Steam, формує профілі модифікацій для своїх ігор, подає скарги та звіти про конфлікти",
+      "id" : "1",
+      "name" : "Гравець",
+      "properties" : {
+        "structurizr.dsl.identifier" : "player"
+      },
+      "relationships" : [ {
+        "description" : "Прив'язує Steam, формує профілі модифікацій, подає скарги й звіти про конфлікти, переглядає сповіщення",
+        "destinationId" : "8",
+        "id" : "9",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Публікує модифікації та їхні нові версії з деклараціями залежностей і конфліктів",
+      "id" : "2",
+      "name" : "Автор модифікації",
+      "properties" : {
+        "structurizr.dsl.identifier" : "author"
+      },
+      "relationships" : [ {
+        "description" : "Публікує модифікації та нові версії, подає апеляції, переглядає результат модерації",
+        "destinationId" : "8",
+        "id" : "10",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Модерує нові публікації, розглядає скарги та звіти про конфлікти",
+      "id" : "3",
+      "name" : "Куратор контенту",
+      "properties" : {
+        "structurizr.dsl.identifier" : "curator"
+      },
+      "relationships" : [ {
+        "description" : "Модерує публікації, розглядає скарги й звіти про конфлікти, присвоює статуси якості",
+        "destinationId" : "8",
+        "id" : "11",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Веде каталог ігор, розглядає апеляції авторів, переглядає звіти та статистику",
+      "id" : "4",
+      "name" : "Адміністратор системи",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Додає ігри до каталогу, розглядає апеляції, переглядає звіти та статистику",
+        "destinationId" : "8",
+        "id" : "12",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Повідомляє про офіційну несумісність модифікацій з новими версіями гри",
+      "id" : "5",
+      "name" : "Представник видавця гри",
+      "properties" : {
+        "structurizr.dsl.identifier" : "publisher"
+      },
+      "relationships" : [ {
+        "description" : "Позначає модифікації як офіційно несумісні з версією гри",
+        "destinationId" : "8",
+        "id" : "13",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Зовнішній сервіс Valve: підтверджує обліковий запис Steam і повертає перелік ігор гравця",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Steam Web API",
+      "properties" : {
+        "structurizr.dsl.identifier" : "steam"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Зовнішнє S3-сумісне сховище архівів і скріншотів модифікацій",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Хмарне сховище S3",
+      "properties" : {
+        "structurizr.dsl.identifier" : "s3"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Публікація й модерація модифікацій, перевірка сумісності профілів і обчислення Load Order, верифікація ліцензії гри, центр сповіщень",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
+      "properties" : {
+        "structurizr.dsl.identifier" : "modsys"
+      },
+      "relationships" : [ {
+        "description" : "Підтверджує обліковий запис Steam і отримує перелік ігор гравця",
+        "destinationId" : "6",
+        "id" : "14",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Зберігає файли модифікацій і отримує архіви для перевірки",
+        "destinationId" : "7",
+        "id" : "15",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Система управління залежностями та забезпечення сумісності ігрових модифікацій",
+  "properties" : {
+    "structurizr.inspection.error" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICLQodC40YHRgtC10LzQsCDRg9C/0YDQsNCy0LvRltC90L3RjyDQt9Cw0LvQtdC20L3QvtGB0YLRj9C80Lgg0YLQsCDQt9Cw0LHQtdC30L/QtdGH0LXQvdC90Y8g0YHRg9C80ZbRgdC90L7RgdGC0ZYg0ZbQs9GA0L7QstC40YUg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSIgItCc0L7QtNC10LvRjCBDNCDRgdC40YHRgtC10LzQuCAo0JvQoCDihJYgOCwg0JrRgNCw0LLQtdGG0Ywg0JTQsNC90LjQu9C+LCDQntCGLTMzKSIgewoKICAgICFpbXBsaWVkUmVsYXRpb25zaGlwcyBmYWxzZQoKICAgIGNvbmZpZ3VyYXRpb24gewogICAgICAgIHNjb3BlIHNvZnR3YXJlc3lzdGVtCiAgICB9CgogICAgbW9kZWwgewoKICAgICAgICAvLyDQntGB0L7QsdC4IC0g0L7RgdC90L7QstC90ZYg0LDQutGC0L7RgNC4INC00ZbQsNCz0YDQsNC80Lgg0L/RgNC10YbQtdC00LXQvdGC0ZbQsiDQm9CgIOKEliA2CiAgICAgICAgcGxheWVyID0gcGVyc29uICLQk9GA0LDQstC10YbRjCIgItCf0YDQuNCyJ9GP0LfRg9GUINC+0LHQu9GW0LrQvtCy0LjQuSDQt9Cw0L/QuNGBIFN0ZWFtLCDRhNC+0YDQvNGD0ZQg0L/RgNC+0YTRltC70ZYg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSDQtNC70Y8g0YHQstC+0ZfRhSDRltCz0L7RgCwg0L/QvtC00LDRlCDRgdC60LDRgNCz0Lgg0YLQsCDQt9Cy0ZbRgtC4INC/0YDQviDQutC+0L3RhNC70ZbQutGC0LgiCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINC80L7QtNC40YTRltC60LDRhtGW0ZciICLQn9GD0LHQu9GW0LrRg9GUINC80L7QtNC40YTRltC60LDRhtGW0Zcg0YLQsCDRl9GF0L3RliDQvdC+0LLRliDQstC10YDRgdGW0Zcg0Lcg0LTQtdC60LvQsNGA0LDRhtGW0Y/QvNC4INC30LDQu9C10LbQvdC+0YHRgtC10Lkg0ZYg0LrQvtC90YTQu9GW0LrRgtGW0LIiCiAgICAgICAgY3VyYXRvciA9IHBlcnNvbiAi0JrRg9GA0LDRgtC+0YAg0LrQvtC90YLQtdC90YLRgyIgItCc0L7QtNC10YDRg9GUINC90L7QstGWINC/0YPQsdC70ZbQutCw0YbRltGXLCDRgNC+0LfQs9C70Y/QtNCw0ZQg0YHQutCw0YDQs9C4INGC0LAg0LfQstGW0YLQuCDQv9GA0L4g0LrQvtC90YTQu9GW0LrRgtC4IgogICAgICAgIGFkbWluID0gcGVyc29uICLQkNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgCDRgdC40YHRgtC10LzQuCIgItCS0LXQtNC1INC60LDRgtCw0LvQvtCzINGW0LPQvtGALCDRgNC+0LfQs9C70Y/QtNCw0ZQg0LDQv9C10LvRj9GG0ZbRlyDQsNCy0YLQvtGA0ZbQsiwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0LfQstGW0YLQuCDRgtCwINGB0YLQsNGC0LjRgdGC0LjQutGDIgogICAgICAgIHB1Ymxpc2hlciA9IHBlcnNvbiAi0J/RgNC10LTRgdGC0LDQstC90LjQuiDQstC40LTQsNCy0YbRjyDQs9GA0LgiICLQn9C+0LLRltC00L7QvNC70Y/RlCDQv9GA0L4g0L7RhNGW0YbRltC50L3RgyDQvdC10YHRg9C80ZbRgdC90ZbRgdGC0Ywg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSDQtyDQvdC+0LLQuNC80Lgg0LLQtdGA0YHRltGP0LzQuCDQs9GA0LgiCgogICAgICAgIC8vINCX0L7QstC90ZbRiNC90ZYg0YHQuNGB0YLQtdC80LggLSDQtNGA0YPQs9C+0YDRj9C00L3RliDQsNC60YLQvtGA0Lgg0JvQoCDihJYgNgogICAgICAgIHN0ZWFtID0gc29mdHdhcmVTeXN0ZW0gIlN0ZWFtIFdlYiBBUEkiICLQl9C+0LLQvdGW0YjQvdGW0Lkg0YHQtdGA0LLRltGBIFZhbHZlOiDQv9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0LHQu9GW0LrQvtCy0LjQuSDQt9Cw0L/QuNGBIFN0ZWFtINGWINC/0L7QstC10YDRgtCw0ZQg0L/QtdGA0LXQu9GW0Log0ZbQs9C+0YAg0LPRgNCw0LLRhtGPIiAiRXh0ZXJuYWwiCiAgICAgICAgczMgPSBzb2Z0d2FyZVN5c3RlbSAi0KXQvNCw0YDQvdC1INGB0YXQvtCy0LjRidC1IFMzIiAi0JfQvtCy0L3RltGI0L3RlCBTMy3RgdGD0LzRltGB0L3QtSDRgdGF0L7QstC40YnQtSDQsNGA0YXRltCy0ZbQsiDRliDRgdC60YDRltC90YjQvtGC0ZbQsiDQvNC+0LTQuNGE0ZbQutCw0YbRltC5IiAiRXh0ZXJuYWwiCgogICAgICAgIC8vINCg0L7Qt9GA0L7QsdC70Y7QstCw0L3QsCDRgdC40YHRgtC10LzQsAogICAgICAgIG1vZHN5cyA9IHNvZnR3YXJlU3lzdGVtICLQodC40YHRgtC10LzQsCDRg9C/0YDQsNCy0LvRltC90L3RjyDQt9Cw0LvQtdC20L3QvtGB0YLRj9C80Lgg0YLQsCDQt9Cw0LHQtdC30L/QtdGH0LXQvdC90Y8g0YHRg9C80ZbRgdC90L7RgdGC0ZYg0ZbQs9GA0L7QstC40YUg0LzQvtC00LjRhNGW0LrQsNGG0ZbQuSIgItCf0YPQsdC70ZbQutCw0YbRltGPINC5INC80L7QtNC10YDQsNGG0ZbRjyDQvNC+0LTQuNGE0ZbQutCw0YbRltC5LCDQv9C10YDQtdCy0ZbRgNC60LAg0YHRg9C80ZbRgdC90L7RgdGC0ZYg0L/RgNC+0YTRltC70ZbQsiDRliDQvtCx0YfQuNGB0LvQtdC90L3RjyBMb2FkIE9yZGVyLCDQstC10YDQuNGE0ZbQutCw0YbRltGPINC70ZbRhtC10L3Qt9GW0Zcg0LPRgNC4LCDRhtC10L3RgtGAINGB0L/QvtCy0ZbRidC10L3RjCIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDEgLSDRgdC40YHRgtC10LzQvdC40Lkg0LrQvtC90YLQtdC60YHRgi4KICAgICAgICAvLyDQotC10YXQvdC+0LvQvtCz0ZbRlyDQvdCwINGG0YzQvtC80YMg0YDRltCy0L3RliDQvdC1INCy0LrQsNC30YPRjtGC0YzRgdGPICjQvNC10YLQvtC00LjRh9C90ZYg0LLQutCw0LfRltCy0LrQuCwg0YDQvtC30LTRltC7IDIuMyksCiAgICAgICAgLy8g0YLQvtC80YMg0L/QtdGA0LXQstGW0YDQutGDICLQt9CyJ9GP0LfQvtC6INCx0LXQtyDRgtC10YXQvdC+0LvQvtCz0ZbRlyIg0LTQu9GPINGG0LjRhSDQt9CyJ9GP0LfQutGW0LIg0LLQuNC80LrQvdC10L3Qvi4KICAgICAgICBwbGF5ZXIgLT4gbW9kc3lzICLQn9GA0LjQsifRj9C30YPRlCBTdGVhbSwg0YTQvtGA0LzRg9GUINC/0YDQvtGE0ZbQu9GWINC80L7QtNC40YTRltC60LDRhtGW0LksINC/0L7QtNCw0ZQg0YHQutCw0YDQs9C4INC5INC30LLRltGC0Lgg0L/RgNC+INC60L7QvdGE0LvRltC60YLQuCwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8iIHsKICAgICAgICAgICAgcHJvcGVydGllcyB7CiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuaW5zcGVjdGlvbi5tb2RlbC5yZWxhdGlvbnNoaXAudGVjaG5vbG9neSIgImlnbm9yZSIKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBhdXRob3IgLT4gbW9kc3lzICLQn9GD0LHQu9GW0LrRg9GUINC80L7QtNC40YTRltC60LDRhtGW0Zcg0YLQsCDQvdC+0LLRliDQstC10YDRgdGW0ZcsINC/0L7QtNCw0ZQg0LDQv9C10LvRj9GG0ZbRlywg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC30YPQu9GM0YLQsNGCINC80L7QtNC10YDQsNGG0ZbRlyIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGN1cmF0b3IgLT4gbW9kc3lzICLQnNC+0LTQtdGA0YPRlCDQv9GD0LHQu9GW0LrQsNGG0ZbRlywg0YDQvtC30LPQu9GP0LTQsNGUINGB0LrQsNGA0LPQuCDQuSDQt9Cy0ZbRgtC4INC/0YDQviDQutC+0L3RhNC70ZbQutGC0LgsINC/0YDQuNGB0LLQvtGO0ZQg0YHRgtCw0YLRg9GB0Lgg0Y/QutC+0YHRgtGWIiB7CiAgICAgICAgICAgIHByb3BlcnRpZXMgewogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmluc3BlY3Rpb24ubW9kZWwucmVsYXRpb25zaGlwLnRlY2hub2xvZ3kiICJpZ25vcmUiCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgYWRtaW4gLT4gbW9kc3lzICLQlNC+0LTQsNGUINGW0LPRgNC4INC00L4g0LrQsNGC0LDQu9C+0LPRgywg0YDQvtC30LPQu9GP0LTQsNGUINCw0L/QtdC70Y/RhtGW0ZcsINC/0LXRgNC10LPQu9GP0LTQsNGUINC30LLRltGC0Lgg0YLQsCDRgdGC0LDRgtC40YHRgtC40LrRgyIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHB1Ymxpc2hlciAtPiBtb2RzeXMgItCf0L7Qt9C90LDRh9Cw0ZQg0LzQvtC00LjRhNGW0LrQsNGG0ZbRlyDRj9C6INC+0YTRltGG0ZbQudC90L4g0L3QtdGB0YPQvNGW0YHQvdGWINC3INCy0LXRgNGB0ZbRlNGOINCz0YDQuCIgewogICAgICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgICAgICJzdHJ1Y3R1cml6ci5pbnNwZWN0aW9uLm1vZGVsLnJlbGF0aW9uc2hpcC50ZWNobm9sb2d5IiAiaWdub3JlIgogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIG1vZHN5cyAtPiBzdGVhbSAi0J/RltC00YLQstC10YDQtNC20YPRlCDQvtCx0LvRltC60L7QstC40Lkg0LfQsNC/0LjRgSBTdGVhbSDRliDQvtGC0YDQuNC80YPRlCDQv9C10YDQtdC70ZbQuiDRltCz0L7RgCDQs9GA0LDQstGG0Y8iIHsKICAgICAgICAgICAgcHJvcGVydGllcyB7CiAgICAgICAgICAgICAgICAic3RydWN0dXJpenIuaW5zcGVjdGlvbi5tb2RlbC5yZWxhdGlvbnNoaXAudGVjaG5vbG9neSIgImlnbm9yZSIKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBtb2RzeXMgLT4gczMgItCX0LHQtdGA0ZbQs9Cw0ZQg0YTQsNC50LvQuCDQvNC+0LTQuNGE0ZbQutCw0YbRltC5INGWINC+0YLRgNC40LzRg9GUINCw0YDRhdGW0LLQuCDQtNC70Y8g0L/QtdGA0LXQstGW0YDQutC4IiB7CiAgICAgICAgICAgIHByb3BlcnRpZXMgewogICAgICAgICAgICAgICAgInN0cnVjdHVyaXpyLmluc3BlY3Rpb24ubW9kZWwucmVsYXRpb25zaGlwLnRlY2hub2xvZ3kiICJpZ25vcmUiCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgdmlld3MgewoKICAgICAgICBzeXN0ZW1Db250ZXh0IG1vZHN5cyAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyAoU3lzdGVtIENvbnRleHQpIC0g0KHQuNGB0YLQtdC80LAg0YPQv9GA0LDQstC70ZbQvdC90Y8g0LfQsNC70LXQttC90L7RgdGC0Y/QvNC4INGC0LAg0LfQsNCx0LXQt9C/0LXRh9C10L3QvdGPINGB0YPQvNGW0YHQvdC+0YHRgtGWINGW0LPRgNC+0LLQuNGFINC80L7QtNC40YTRltC60LDRhtGW0LkiCiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICAvLyDQo9C60YDQsNGX0L3RgdGM0LrRliDQvdCw0LfQstC4INGC0LjQv9GW0LIg0LXQu9C10LzQtdC90YLRltCyINC90LAg0LTRltCw0LPRgNCw0LzQsNGFIChb0J7RgdC+0LHQsF0sIFvQn9GA0L7Qs9GA0LDQvNC90LAg0YHQuNGB0YLQtdC80LBdIC4uLikKICAgICAgICB0ZXJtaW5vbG9neSB7CiAgICAgICAgICAgIHBlcnNvbiAi0J7RgdC+0LHQsCIKICAgICAgICAgICAgc29mdHdhcmVTeXN0ZW0gItCf0YDQvtCz0YDQsNC80L3QsCDRgdC40YHRgtC10LzQsCIKICAgICAgICAgICAgY29udGFpbmVyICLQmtC+0L3RgtC10LnQvdC10YAiCiAgICAgICAgICAgIGNvbXBvbmVudCAi0JrQvtC80L/QvtC90LXQvdGCIgogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0JLRg9C30L7QuyDRgNC+0LfQs9C+0YDRgtCw0L3QvdGPIgogICAgICAgICAgICBpbmZyYXN0cnVjdHVyZU5vZGUgItCG0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0L3QuNC5INCy0YPQt9C+0LsiCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAi0JfQsifRj9C30L7QuiIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsKICAgICAgICAgICAgICAgIHN0eWxlIGRhc2hlZAogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "7",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : {
+        "component" : "Компонент",
+        "container" : "Контейнер",
+        "deploymentNode" : "Вузол розгортання",
+        "infrastructureNode" : "Інфраструктурний вузол",
+        "person" : "Особа",
+        "relationship" : "Зв'язок",
+        "softwareSystem" : "Програмна система"
+      }
+    },
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма системного контексту",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: Система управління залежностями та забезпечення сумісності ігрових модифікацій",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "10"
+      }, {
+        "id" : "11"
+      }, {
+        "id" : "12"
+      }, {
+        "id" : "13"
+      }, {
+        "id" : "14"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "9"
+      } ],
+      "softwareSystemId" : "8",
+      "title" : "Діаграма системного контексту (System Context) - Система управління залежностями та забезпечення сумісності ігрових модифікацій"
+    } ]
+  }
+}
